@@ -48,7 +48,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   radial-gradient(35% 30% at 20% 75%,color-mix(in srgb,var(--accent-2) 22%,transparent),transparent 70%);
   filter:blur(40px);animation:respire 9s ease-in-out infinite alternate;z-index:-1}
 .accueil h1{font-family:var(--police-titre);font-weight:400;font-size:clamp(68px,17vw,280px);line-height:.86;text-transform:uppercase}
-.ligne{display:block;overflow:hidden}
+.ligne{display:block;overflow:hidden;padding-top:.1em}
 .ligne span{display:block;transform:translateY(105%);animation:monte 1.1s cubic-bezier(.2,.8,.2,1) forwards}
 .ligne:nth-child(2) span{animation-delay:.15s;color:transparent;-webkit-text-stroke:2px var(--accent);filter:drop-shadow(0 0 12px var(--accent))}
 .accueil-bas{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:32px;flex-wrap:wrap;opacity:0;animation:apparait 1s .7s forwards}
@@ -68,14 +68,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .films-intro h2{font-family:var(--police-titre);font-weight:400;font-size:clamp(48px,9vw,140px);line-height:.9;text-transform:uppercase}
 .films-intro p{color:var(--texte-doux);max-width:360px}
 
-.film{position:relative;height:100svh;min-height:560px;overflow:hidden;display:flex;align-items:flex-end;padding:0 var(--marge) clamp(48px,8vh,96px)}
+.film{position:relative;height:100svh;min-height:560px;overflow:hidden;display:flex;align-items:flex-end;padding:0 calc(var(--marge) + 80px) clamp(48px,8vh,96px) var(--marge)}
 .film-visuel{position:absolute;inset:0;overflow:hidden}
 .film-image{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.3);will-change:transform}
 .film-image.vide{background:
-  radial-gradient(60% 50% at 70% 35%,hsl(var(--teinte) 90% 55% / .55),transparent 70%),
-  radial-gradient(50% 45% at 25% 80%,hsl(calc(var(--teinte) + 60) 90% 50% / .35),transparent 70%),
-  linear-gradient(160deg,hsl(var(--teinte) 40% 12%),#050506)}
-.film-image.vide::after{content:attr(data-num);position:absolute;right:4vw;top:50%;transform:translateY(-50%);font-family:var(--police-titre);font-size:min(55vh,40vw);line-height:1;color:transparent;-webkit-text-stroke:2px hsl(var(--teinte) 90% 65% / .5)}
+  radial-gradient(60% 55% at 72% 35%,color-mix(in srgb,var(--c2) 55%,transparent),transparent 70%),
+  radial-gradient(55% 50% at 22% 75%,color-mix(in srgb,var(--c1) 55%,transparent),transparent 70%),
+  linear-gradient(160deg,color-mix(in srgb,var(--c1) 18%,#050506),#050506)}
+.film-image.vide::after{content:attr(data-num);position:absolute;right:4vw;top:50%;transform:translateY(-50%);font-family:var(--police-titre);font-size:min(55vh,40vw);line-height:1;color:transparent;-webkit-text-stroke:2px color-mix(in srgb,var(--c2) 60%,transparent)}
 .film-visuel::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--fond) 2%,transparent 55%),linear-gradient(to right,#000a,transparent 60%)}
 .film:nth-child(even) .film-visuel::after{background:linear-gradient(to top,var(--fond) 2%,transparent 55%),linear-gradient(to left,#000a,transparent 60%)}
 .film:nth-child(even){justify-content:flex-end;text-align:right}
@@ -91,8 +91,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .film.visible .film-contenu>:nth-child(5){transition-delay:.32s}
 .film-haut{display:flex;align-items:center;gap:14px;margin-bottom:14px}
 .film-num{font-family:var(--police-titre);font-size:20px;color:var(--texte-doux)}
-.statut{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;padding:6px 12px;border:1px solid var(--accent);color:var(--accent);border-radius:99px;box-shadow:0 0 12px color-mix(in srgb,var(--accent) 45%,transparent) inset}
-.film-titre{font-family:var(--police-titre);font-weight:400;font-size:clamp(52px,9vw,128px);line-height:.92;text-transform:uppercase;text-wrap:balance}
+.statut{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;padding:6px 12px;border:1px solid var(--c2);color:var(--c2);border-radius:99px;box-shadow:0 0 12px color-mix(in srgb,var(--c2) 45%,transparent) inset}
+.film-titre{font-family:var(--police-titre);font-weight:400;font-size:clamp(52px,9vw,128px);line-height:1.2;text-transform:uppercase;text-wrap:balance;width:fit-content;max-width:100%;padding-bottom:.04em;background:linear-gradient(90deg,var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.film:nth-child(even) .film-titre{margin-left:auto}
+.film .btn-plein{background:linear-gradient(var(--fond),var(--fond)) padding-box,linear-gradient(90deg,var(--c1),var(--c2)) border-box;border:2px solid transparent;color:var(--texte);box-shadow:0 0 22px color-mix(in srgb,var(--c1) 45%,transparent)}
+.film .btn-plein:hover{box-shadow:0 0 36px color-mix(in srgb,var(--c2) 70%,transparent)}
+.film .btn-contour:hover{border-color:var(--c2);color:var(--c2);box-shadow:0 0 18px color-mix(in srgb,var(--c2) 40%,transparent)}
 .film-infos{margin-top:12px;color:var(--texte-doux);font-size:15px}
 .film-resume{margin-top:14px;font-size:17px;max-width:520px}
 .film:nth-child(even) .film-resume{margin-left:auto}
@@ -109,10 +113,10 @@ body.dans-films .repere{opacity:1;pointer-events:auto}
 .repere button{display:flex;align-items:center;justify-content:flex-end;gap:10px;min-height:28px;font-size:12px;font-weight:700;color:var(--texte-doux)}
 .repere button i{width:14px;height:2px;background:currentColor;transition:width .3s,background .3s,box-shadow .3s}
 .repere button.actif{color:var(--texte)}
-.repere button.actif i{width:36px;background:var(--accent);box-shadow:0 0 10px var(--accent)}
-.compteur{position:fixed;left:var(--marge);bottom:24px;z-index:40;font-family:var(--police-titre);font-size:22px;opacity:0;transition:opacity .4s}
+.repere button.actif i{width:36px;background:linear-gradient(90deg,var(--c1,var(--accent)),var(--c2,var(--accent-2)));box-shadow:0 0 10px var(--c1,var(--accent))}
+.compteur{position:fixed;left:var(--marge);bottom:20px;z-index:40;font-family:var(--police-titre);font-size:20px;opacity:0;transition:opacity .4s;display:none}
 body.dans-films .compteur{opacity:1}
-.compteur b{color:var(--accent);font-weight:400}
+.compteur b{color:var(--c2,var(--accent));font-weight:400}
 
 /* ---------- Newsletter + pied de page ---------- */
 .lettre{padding:clamp(80px,12vw,160px) var(--marge);text-align:center}
@@ -144,6 +148,8 @@ body.dans-films .compteur{opacity:1}
 @media (max-width:700px){
   .nav a:not(:last-child){display:none}
   .repere{display:none}
+  .compteur{display:block}
+  .film{padding-right:var(--marge);padding-bottom:72px}
   .film:nth-child(even){justify-content:flex-start;text-align:left}
   .film:nth-child(even) .film-boutons,.film:nth-child(even) .film-haut{justify-content:flex-start}
   .film:nth-child(even) .film-resume{margin-left:0}
@@ -218,25 +224,27 @@ body.dans-films .compteur{opacity:1}
      TES 8 FILMS : remplace les textes ici.
      image : chemin de ton image, ex. "images/film1.jpg" (vide = visuel provisoire)
      video : identifiant YouTube de la bande-annonce, ex. "dQw4w9WgXcQ"
+     couleurs : les deux couleurs du film (dégradé), en code hexadécimal
      ========================================================= */
   const films = [
-    { titre:"Nuit électrique",  annee:"2026", genre:"Thriller",        duree:"1h52", statut:"En salle",      resume:"Une nuit dans une ville qui ne s'éteint jamais.",               image:"", video:"", teinte:330 },
-    { titre:"Les heures bleues",annee:"2026", genre:"Drame",           duree:"1h47", statut:"Prochainement", resume:"Deux inconnus, un dernier train, une rencontre qui change tout.", image:"", video:"", teinte:200 },
-    { titre:"Asphalte",         annee:"2025", genre:"Action",          duree:"2h05", statut:"Disponible",    resume:"Une course sans retour à travers le pays.",                      image:"", video:"", teinte:20  },
-    { titre:"Lumière froide",   annee:"2026", genre:"Science-fiction", duree:"1h58", statut:"12 déc. 2026",  resume:"Le dernier signal d'une station perdue en orbite.",              image:"", video:"", teinte:180 },
-    { titre:"Dernier signal",   annee:"2025", genre:"Mystère",         duree:"1h41", statut:"Disponible",    resume:"Une radio, une fréquence oubliée, une voix familière.",          image:"", video:"", teinte:270 },
-    { titre:"Pluie rose",       annee:"2026", genre:"Romance",         duree:"1h36", statut:"En salle",      resume:"Un été, une ville côtière et un amour inattendu.",               image:"", video:"", teinte:310 },
-    { titre:"Minuit zéro",      annee:"2026", genre:"Horreur",         duree:"1h33", statut:"Prochainement", resume:"Quand l'horloge s'arrête, la nuit commence vraiment.",           image:"", video:"", teinte:0   },
-    { titre:"Ombres néon",      annee:"2025", genre:"Polar",           duree:"1h55", statut:"Disponible",    resume:"Un détective, une enseigne qui clignote et un secret enfoui.",   image:"", video:"", teinte:160 }
+    { titre:"Nuit électrique",  annee:"2026", genre:"Thriller",        duree:"1h52", statut:"En salle",      resume:"Une nuit dans une ville qui ne s'éteint jamais.",               image:"", video:"", couleurs:["#1631E8","#F1E565"] },
+    { titre:"Les heures bleues",annee:"2026", genre:"Drame",           duree:"1h47", statut:"Prochainement", resume:"Deux inconnus, un dernier train, une rencontre qui change tout.", image:"", video:"", couleurs:["#F9ED50","#C191E8"] },
+    { titre:"Asphalte",         annee:"2025", genre:"Action",          duree:"2h05", statut:"Disponible",    resume:"Une course sans retour à travers le pays.",                      image:"", video:"", couleurs:["#A242ED","#B8F198"] },
+    { titre:"Lumière froide",   annee:"2026", genre:"Science-fiction", duree:"1h58", statut:"12 déc. 2026",  resume:"Le dernier signal d'une station perdue en orbite.",              image:"", video:"", couleurs:["#BBF5A0","#E980AE"] },
+    { titre:"Dernier signal",   annee:"2025", genre:"Mystère",         duree:"1h41", statut:"Disponible",    resume:"Une radio, une fréquence oubliée, une voix familière.",          image:"", video:"", couleurs:["#E58F5F","#60D0F3"] },
+    { titre:"Pluie rose",       annee:"2026", genre:"Romance",         duree:"1h36", statut:"En salle",      resume:"Un été, une ville côtière et un amour inattendu.",               image:"", video:"", couleurs:["#92D8D6","#E23331"] },
+    { titre:"Minuit zéro",      annee:"2026", genre:"Horreur",         duree:"1h33", statut:"Prochainement", resume:"Quand l'horloge s'arrête, la nuit commence vraiment.",           image:"", video:"", couleurs:["#70F1F6","#E38B98"] },
+    { titre:"Ombres néon",      annee:"2025", genre:"Polar",           duree:"1h55", statut:"Disponible",    resume:"Un détective, une enseigne qui clignote et un secret enfoui.",   image:"", video:"", couleurs:["#E18FC0","#69E345"] }
   ];
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const hex = c => /^#[0-9a-f]{3,8}$/i.test(c) ? c : '#ffffff';
   const num = i => String(i + 1).padStart(2, '0');
   const total = String(films.length).padStart(2, '0');
 
   // Films
   document.getElementById('liste-films').innerHTML = films.map((f, i) => `
-    <article class="film" id="film-${i + 1}" data-index="${i}" style="--teinte:${Number(f.teinte) || 0}">
+    <article class="film" id="film-${i + 1}" data-index="${i}" style="--c1:${hex(f.couleurs[0])};--c2:${hex(f.couleurs[1])}">
       <div class="film-visuel">
         <div class="film-image ${f.image ? '' : 'vide'}" data-num="${num(i)}" ${f.image ? `style="background-image:url('${esc(f.image)}')"` : ''}></div>
       </div>
@@ -273,6 +281,8 @@ body.dans-films .compteur{opacity:1}
       en.target.classList.add('visible');
       const i = Number(en.target.dataset.index);
       compteur.textContent = num(i);
+      document.body.style.setProperty('--c1', hex(films[i].couleurs[0]));
+      document.body.style.setProperty('--c2', hex(films[i].couleurs[1]));
       repere.querySelectorAll('button').forEach((b, j) => b.classList.toggle('actif', j === i));
     });
   }, { threshold: 0.5 });
