@@ -59,9 +59,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* ---------- Bandeau défilant ---------- */
 .bandeau{border-block:1px solid #ffffff1f;padding:18px 0;overflow:hidden;white-space:nowrap}
 .bandeau-piste{display:inline-flex;animation:defile 40s linear infinite}
-.bandeau span{font-family:var(--police-titre);font-size:clamp(28px,4vw,52px);text-transform:uppercase;padding-right:48px}
-.bandeau span:nth-child(even){color:transparent;-webkit-text-stroke:1px var(--texte)}
-.bandeau span::after{content:"✦";color:var(--accent);margin-left:48px;-webkit-text-stroke:0;text-shadow:0 0 10px var(--accent)}
+.bandeau-element{display:inline-flex;align-items:center;flex:none}
+.bandeau-element img{height:calc(clamp(40px,4.6vw,62px) * var(--k,1));width:auto;max-width:none;display:block}
+.bandeau-element::after{content:"✦";font-size:clamp(20px,2.4vw,32px);color:var(--accent);margin:0 clamp(28px,4vw,56px);text-shadow:0 0 10px var(--accent)}
 
 /* ---------- Déroulé des films ---------- */
 .films-intro{padding:clamp(80px,12vw,160px) var(--marge) 40px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
@@ -281,8 +281,15 @@ body.dans-films .compteur{opacity:1}
     </article>`).join('');
 
   // Bandeau défilant (titres répétés deux fois pour une boucle continue)
-  const titres = films.map(f => `<span>${esc(f.titre)}</span>`).join('');
+  const titres = films.map(f => f.logo
+    ? `<span class="bandeau-element"><img src="${esc(f.logo)}" alt=""></span>`
+    : `<span class="bandeau-element">${esc(f.titre)}</span>`).join('');
   document.getElementById('bandeau').innerHTML = titres + titres;
+  // Taille visuelle homogène : les logos hauts sont agrandis, les logos très larges réduits
+  document.querySelectorAll('.bandeau-element img').forEach(img => {
+    const ajuster = () => { if (img.naturalWidth) img.style.setProperty('--k', Math.min(1.7, Math.max(0.75, Math.sqrt(3 / (img.naturalWidth / img.naturalHeight)))).toFixed(2)); };
+    img.complete ? ajuster() : img.addEventListener('load', ajuster);
+  });
 
   // Repère latéral
   const repere = document.getElementById('repere');
