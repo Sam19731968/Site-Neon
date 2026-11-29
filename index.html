@@ -6,7 +6,7 @@
 <title>Site Neon</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* =========================================================
    TES COULEURS ET POLICES : tout se change ici
@@ -130,6 +130,30 @@ body.dans-films .compteur{opacity:1}
 .pied nav{display:flex;gap:24px;flex-wrap:wrap}
 .pied a:hover{color:var(--texte)}
 
+/* ---------- Carrousel « Make your choice » ---------- */
+.choix{padding:clamp(80px,12vw,150px) 0 clamp(60px,8vw,110px);text-align:center;overflow:hidden}
+.choix-titre{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(52px,8vw,112px);line-height:1;letter-spacing:-.01em;padding:0 var(--marge)}
+.carrousel{--carte:clamp(200px,22vw,280px);--ecart:clamp(14px,2.2vw,32px);position:relative;display:flex;gap:var(--ecart);overflow-x:auto;scroll-snap-type:x mandatory;padding:clamp(40px,6vw,70px) calc(50% - var(--carte) / 2);scrollbar-width:none;cursor:grab;outline-offset:-4px}
+.carrousel::-webkit-scrollbar{display:none}
+.carrousel.glisse{cursor:grabbing;scroll-snap-type:none}
+.carte{flex:0 0 var(--carte);aspect-ratio:3/4.2;scroll-snap-align:center;border-radius:24px;overflow:hidden;position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:24px 18px;color:#fff;will-change:transform;transition:box-shadow .4s;-webkit-user-drag:none;user-select:none}
+.carte-fond{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.carte-fond.vide{background:
+  radial-gradient(75% 50% at 28% 28%,var(--c1),transparent 70%),
+  radial-gradient(65% 55% at 78% 72%,var(--c2),transparent 70%),
+  radial-gradient(35% 25% at 62% 22%,color-mix(in srgb,var(--c2) 60%,#fff),transparent 70%),
+  radial-gradient(30% 30% at 20% 85%,color-mix(in srgb,var(--c1) 60%,#000),transparent 70%),#08080a}
+.carte::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#000c,transparent 55%)}
+.carte-titre,.carte-info{position:relative;z-index:1}
+.carte .carte-num{position:absolute;z-index:1;top:18px;left:20px;font-size:12px;font-weight:700;letter-spacing:.1em}
+.carte-titre{font-family:'Instrument Serif',Georgia,serif;font-size:clamp(26px,2.5vw,34px);line-height:1.05;text-wrap:balance}
+.carte-info{margin-top:8px;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.carte.centre{box-shadow:0 0 50px color-mix(in srgb,var(--c1) 40%,transparent)}
+.carte.centre:hover .carte-fond{transform:scale(1.07)}
+.choix-nav{display:flex;justify-content:center;gap:14px}
+.fleche{width:52px;height:52px;border-radius:50%;border:1px solid #ffffff40;font-size:20px;transition:border-color .3s,box-shadow .3s}
+.fleche:hover{border-color:var(--texte);box-shadow:0 0 18px #ffffff30}
+
 /* ---------- Fenêtre bande-annonce ---------- */
 .modale{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px}
 .modale[hidden]{display:none}
@@ -200,6 +224,15 @@ body.dans-films .compteur{opacity:1}
     </form>
     <p class="merci" id="merci" aria-live="polite"></p>
   </section>
+
+<section class="choix" id="choix">
+  <h2 class="choix-titre">Make your choice</h2>
+  <div class="carrousel" id="carrousel" tabindex="0" aria-label="Choisir un film"></div>
+  <div class="choix-nav">
+    <button class="fleche" id="prec" aria-label="Film précédent">←</button>
+    <button class="fleche" id="suiv" aria-label="Film suivant">→</button>
+  </div>
+</section>
 </main>
 
 <footer class="pied" id="contact">
@@ -310,6 +343,71 @@ body.dans-films .compteur{opacity:1}
   };
   addEventListener('scroll', () => { if (!enAttente) { enAttente = true; requestAnimationFrame(majDefilement); } }, { passive: true });
   majDefilement();
+
+  // Carrousel « Make your choice »
+  const carrousel = document.getElementById('carrousel');
+  carrousel.innerHTML = films.map((f, i) => `
+    <a class="carte" href="#film-${i + 1}" draggable="false" style="--c1:${hex(f.couleurs[0])};--c2:${hex(f.couleurs[1])}">
+      <span class="carte-fond ${f.image ? '' : 'vide'}" ${f.image ? `style="background-image:url('${esc(f.image)}')"` : ''}></span>
+      <span class="carte-num">${num(i)}</span>
+      <span class="carte-titre">${esc(f.titre)}</span>
+      <span class="carte-info">${esc(f.genre)} · ${esc(f.annee)}</span>
+    </a>`).join('');
+  const cartes = [...carrousel.children];
+  let carteCentre = 0;
+  const courber = () => {
+    const milieu = carrousel.scrollLeft + carrousel.clientWidth / 2;
+    let meilleur = 0, ecartMin = Infinity;
+    cartes.forEach((c, i) => {
+      const pas = c.offsetWidth + parseFloat(getComputedStyle(carrousel).columnGap || 0);
+      const d = (c.offsetLeft + c.offsetWidth / 2 - milieu) / pas;
+      const a = Math.max(-3, Math.min(3, d));
+      if (!calme) c.style.transform = `perspective(900px) rotateY(${a * 26}deg) translateZ(${Math.abs(a) * 40}px)`;
+      if (Math.abs(d) < ecartMin) { ecartMin = Math.abs(d); meilleur = i; }
+    });
+    carteCentre = meilleur;
+    cartes.forEach((c, i) => c.classList.toggle('centre', i === meilleur));
+  };
+  const allerCarte = (i, comportement = 'smooth') => {
+    const c = cartes[Math.max(0, Math.min(cartes.length - 1, i))];
+    carrousel.scrollTo({ left: c.offsetLeft + c.offsetWidth / 2 - carrousel.clientWidth / 2, behavior: calme ? 'auto' : comportement });
+  };
+  let attenteCarrousel = false;
+  carrousel.addEventListener('scroll', () => { if (!attenteCarrousel) { attenteCarrousel = true; requestAnimationFrame(() => { attenteCarrousel = false; courber(); }); } }, { passive: true });
+  addEventListener('resize', () => { allerCarte(carteCentre, 'auto'); courber(); });
+  document.getElementById('prec').addEventListener('click', () => allerCarte(carteCentre - 1));
+  document.getElementById('suiv').addEventListener('click', () => allerCarte(carteCentre + 1));
+  carrousel.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); allerCarte(carteCentre - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); allerCarte(carteCentre + 1); }
+  });
+  // Glisser à la souris
+  let glisse = null, aBouge = false;
+  carrousel.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse') return;
+    glisse = { x: e.clientX, depart: carrousel.scrollLeft }; aBouge = false;
+  });
+  addEventListener('pointermove', e => {
+    if (!glisse) return;
+    const dx = e.clientX - glisse.x;
+    if (Math.abs(dx) > 5) { aBouge = true; carrousel.classList.add('glisse'); }
+    if (aBouge) carrousel.scrollLeft = glisse.depart - dx;
+  });
+  addEventListener('pointerup', () => {
+    if (!glisse) return;
+    glisse = null;
+    if (aBouge) { carrousel.classList.remove('glisse'); allerCarte(carteCentre); }
+  });
+  // Clic : une carte de côté vient au centre, la carte du centre mène au film
+  carrousel.addEventListener('click', e => {
+    const c = e.target.closest('.carte');
+    if (!c) return;
+    if (aBouge) { e.preventDefault(); aBouge = false; return; }
+    const i = cartes.indexOf(c);
+    if (i !== carteCentre) { e.preventDefault(); allerCarte(i); }
+  });
+  allerCarte(3, 'auto');
+  courber();
 
   // Bande-annonce
   const modale = document.getElementById('modale');
