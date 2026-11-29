@@ -118,14 +118,7 @@ body.dans-films .repere{opacity:1;pointer-events:auto}
 body.dans-films .compteur{opacity:1}
 .compteur b{color:var(--c2,var(--accent));font-weight:400}
 
-/* ---------- Newsletter + pied de page ---------- */
-.lettre{padding:clamp(80px,12vw,160px) var(--marge);text-align:center}
-.lettre h2{font-family:var(--police-titre);font-weight:400;font-size:clamp(44px,8vw,110px);line-height:.95;text-transform:uppercase}
-.lettre p{color:var(--texte-doux);margin:16px auto 32px;max-width:460px}
-.lettre form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;max-width:520px;margin:0 auto}
-.lettre input{flex:1 1 260px;min-height:52px;padding:0 22px;border-radius:99px;border:1px solid #ffffff33;background:#ffffff0d;color:var(--texte);font-size:16px}
-.lettre input:focus{outline:none;border-color:var(--accent-2);box-shadow:0 0 16px color-mix(in srgb,var(--accent-2) 35%,transparent)}
-.merci{margin-top:18px;color:var(--accent-2);min-height:1.5em}
+/* ---------- Pied de page ---------- */
 .pied{border-top:1px solid #ffffff1f;padding:40px var(--marge);display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:14px;color:var(--texte-doux)}
 .pied nav{display:flex;gap:24px;flex-wrap:wrap}
 .pied a:hover{color:var(--texte)}
@@ -191,7 +184,6 @@ body.dans-films .compteur{opacity:1}
   <a href="#" class="logo"><img src="logo.png" alt="Neon – The Last Frame" width="245" height="120"></a>
   <nav class="nav">
     <a href="#films">Films</a>
-    <a href="#lettre">Newsletter</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>
@@ -215,15 +207,6 @@ body.dans-films .compteur{opacity:1}
     <div id="liste-films"></div>
   </section>
 
-  <section class="lettre" id="lettre">
-    <h2>Restez<br>dans la lumière</h2>
-    <p>Sorties, avant-premières et bandes-annonces, directement dans votre boîte mail.</p>
-    <form id="form-lettre">
-      <input type="email" required placeholder="Votre adresse e-mail" aria-label="Adresse e-mail">
-      <button class="btn btn-plein" type="submit">S'inscrire</button>
-    </form>
-    <p class="merci" id="merci" aria-live="polite"></p>
-  </section>
 
 <section class="choix" id="choix">
   <h2 class="choix-titre">Make your choice</h2>
@@ -237,7 +220,7 @@ body.dans-films .compteur{opacity:1}
 
 <footer class="pied" id="contact">
   <span>© <span id="annee"></span> Site Neon</span>
-  <nav><a href="#films">Films</a><a href="#lettre">Newsletter</a><a href="#">Mentions légales</a><a href="#">Contact</a></nav>
+  <nav><a href="#films">Films</a><a href="#">Mentions légales</a><a href="#">Contact</a></nav>
 </footer>
 
 <nav class="repere" id="repere" aria-label="Aller à un film"></nav>
@@ -426,12 +409,6 @@ body.dans-films .compteur{opacity:1}
   });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !modale.hidden) fermer(); });
 
-  // Newsletter (pas encore reliée à un service d'envoi)
-  document.getElementById('form-lettre').addEventListener('submit', e => {
-    e.preventDefault();
-    document.getElementById('merci').textContent = 'Merci ! (Provisoire : l\'inscription sera active une fois un service d\'e-mail relié.)';
-    e.target.reset();
-  });
 
   document.getElementById('annee').textContent = new Date().getFullYear();
 }
