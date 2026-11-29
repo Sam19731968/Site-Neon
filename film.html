@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Film – Neon The Last Frame</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="commun.css">
+<style>
+/* Page d'un film. Les couleurs du film (--c1, --c2) viennent de films.js */
+:root{--serif:'Instrument Serif',Georgia,serif}
+.ligne-degrade{height:1px;background:linear-gradient(90deg,var(--c1),var(--c2));opacity:.6}
+
+/* ---------- En-tête du film ---------- */
+.fiche-hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:140px var(--marge) clamp(56px,9vh,110px);overflow:hidden}
+.fiche-visuel{position:absolute;inset:0;overflow:hidden}
+.fiche-image{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.25);will-change:transform}
+.fiche-image.vide{background:
+  radial-gradient(55% 50% at 74% 34%,color-mix(in srgb,var(--c2) 60%,transparent),transparent 70%),
+  radial-gradient(50% 45% at 24% 78%,color-mix(in srgb,var(--c1) 60%,transparent),transparent 70%),
+  linear-gradient(160deg,color-mix(in srgb,var(--c1) 20%,#050506),#050506)}
+.fiche-image.vide::after{content:attr(data-num);position:absolute;right:3vw;top:50%;transform:translateY(-50%);font-family:var(--police-titre);font-size:min(70vh,46vw);line-height:1;color:transparent;-webkit-text-stroke:2px color-mix(in srgb,var(--c2) 55%,transparent)}
+.fiche-visuel::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--fond) 3%,transparent 60%),linear-gradient(to right,#000b,transparent 65%)}
+.fiche-contenu{position:relative;max-width:760px}
+.fiche-contenu>*{opacity:0;transform:translateY(36px);animation:entree 1s cubic-bezier(.2,.8,.2,1) forwards}
+.fiche-contenu>:nth-child(2){animation-delay:.1s}.fiche-contenu>:nth-child(3){animation-delay:.2s}
+.fiche-contenu>:nth-child(4){animation-delay:.3s}.fiche-contenu>:nth-child(5){animation-delay:.4s}
+.fiche-num{font-family:var(--police-titre);font-size:20px;color:var(--texte-doux)}
+.fiche-logo{margin-top:14px;line-height:0}
+.fiche-logo img{display:block;width:auto;height:auto;max-width:min(720px,100%);max-height:min(36vh,340px)}
+.fiche-meta{margin-top:18px;color:var(--texte-doux);font-size:15px}
+.fiche-resume{margin-top:12px;font-size:clamp(18px,1.6vw,21px);max-width:600px}
+.fiche-boutons{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+
+/* ---------- Fiche technique ---------- */
+.fiche-tech{padding:0 var(--marge)}
+.fiche-tech dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding:clamp(32px,4vw,52px) 0}
+.fiche-tech dt{font-size:13px;color:var(--texte-doux);margin-bottom:8px}
+.fiche-tech dd{font-family:var(--police-titre);font-size:clamp(24px,2.6vw,36px);line-height:1.1;text-transform:uppercase}
+
+/* ---------- Sections ---------- */
+.bloc{padding:clamp(70px,10vw,140px) var(--marge);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,5vw,80px);align-items:start}
+.bloc h2{font-family:var(--serif);font-weight:400;font-size:clamp(44px,5.5vw,76px);line-height:1}
+.synopsis p{font-size:clamp(20px,2vw,27px);line-height:1.45;max-width:46ch;text-wrap:pretty}
+.casting{list-style:none;display:flex;flex-wrap:wrap;gap:14px 34px}
+.casting li{font-family:var(--serif);font-size:clamp(28px,3.4vw,48px);line-height:1.1;display:flex;align-items:center;gap:34px}
+.casting li:not(:last-child)::after{content:"";width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 0 12px var(--c1)}
+.casting-note{margin-top:18px;color:var(--texte-doux);font-size:15px}
+
+.prix{padding:clamp(70px,10vw,130px) var(--marge);text-align:center;display:grid;justify-items:center;gap:22px}
+.prix img{height:clamp(120px,16vw,200px);width:auto;animation:flotte 6s ease-in-out infinite;filter:drop-shadow(0 0 30px color-mix(in srgb,var(--c1) 45%,transparent))}
+.prix span{font-size:13px;color:var(--texte-doux)}
+.prix p{font-family:var(--serif);font-size:clamp(32px,4.4vw,62px);line-height:1.08;max-width:18ch;text-wrap:balance}
+
+.galerie{padding:0 var(--marge) clamp(70px,10vw,130px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.galerie img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:18px;display:block}
+
+/* ---------- Films précédent / suivant ---------- */
+.voisins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #ffffff1f}
+.voisin{position:relative;overflow:hidden;min-height:clamp(240px,32vw,380px);padding:clamp(28px,4vw,56px) var(--marge);display:flex;flex-direction:column;justify-content:space-between;gap:24px;isolation:isolate}
+.voisin+.voisin{border-left:1px solid #ffffff1f;align-items:flex-end;text-align:right}
+.voisin::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.28;transition:opacity .5s;background:
+  radial-gradient(60% 70% at 30% 40%,var(--c1),transparent 70%),
+  radial-gradient(60% 70% at 75% 70%,var(--c2),transparent 70%)}
+.voisin:hover::before{opacity:.6}
+.voisin small{font-size:13px;color:var(--texte-doux)}
+.voisin img{display:block;width:auto;height:auto;max-width:min(420px,90%);max-height:calc(clamp(52px,6vw,90px) * var(--k,1));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.voisin:hover img{transform:scale(1.04)}
+.voisin b{font-size:28px;font-weight:400;transition:transform .4s}
+.voisin:first-child:hover b{transform:translateX(-8px)}
+.voisin+.voisin:hover b{transform:translateX(8px)}
+
+.introuvable{min-height:80svh;display:grid;place-items:center;text-align:center;padding:140px var(--marge) 60px}
+.introuvable h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,6vw,80px);margin-bottom:24px}
+
+.revele{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.revele.vu{opacity:1;transform:none}
+
+@keyframes entree{to{opacity:1;transform:none}}
+@keyframes flotte{50%{transform:translateY(-12px) rotate(-4deg)}}
+
+@media (max-width:800px){
+  .fiche-tech dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bloc{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+  .voisins{grid-template-columns:minmax(0,1fr)}
+  .voisin+.voisin{border-left:0;border-top:1px solid #ffffff1f}
+  .casting li{gap:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  .fiche-contenu>*,.revele{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="entete" id="entete">
+  <a href="index.html" class="logo"><img src="logo.png" alt="Neon – The Last Frame" width="245" height="120"></a>
+  <nav class="nav">
+    <a href="index.html#films">Films</a>
+  </nav>
+</header>
+
+<main id="page"></main>
+
+<footer class="pied" id="contact">
+  <span>© <span id="annee"></span> Site Neon</span>
+  <nav><a href="index.html#films">Films</a><a href="#">Mentions légales</a><a href="#">Contact</a></nav>
+</footer>
+
+<div class="modale" id="modale" hidden>
+  <div class="modale-fond" data-fermer></div>
+  <div class="modale-boite" role="dialog" aria-modal="true" aria-label="Bande-annonce">
+    <button class="modale-fermer" data-fermer aria-label="Fermer">×</button>
+    <div id="modale-video"></div>
+  </div>
+</div>
+
+<script src="films.js"></script>
+<script src="commun.js"></script>
+<script>
+{
+  const page = document.getElementById('page');
+  const id = new URLSearchParams(location.search).get('id');
+  const i = FILMS.findIndex(f => f.slug === id);
+
+  if (i < 0) {
+    page.innerHTML = `<section class="introuvable"><div><h1>Ce film est introuvable</h1><a class="btn btn-contour" href="index.html#films">Voir la sélection</a></div></section>`;
+  } else {
+    const f = FILMS[i];
+    const prec = FILMS[(i - 1 + FILMS.length) % FILMS.length];
+    const suiv = FILMS[(i + 1) % FILMS.length];
+    document.title = `${f.titre} – Neon The Last Frame`;
+    document.body.classList.add('c-film');
+    document.body.style.cssText = couleursFilm(f);
+
+    const voisin = (v, sens) => `
+      <a class="voisin" href="${pageFilm(v)}" style="${couleursFilm(v)}">
+        <small>${sens === 'prec' ? 'Film précédent' : 'Film suivant'}</small>
+        ${v.logo ? `<img class="logo-voisin" src="${esc(v.logo)}" alt="${esc(v.titre)}">` : `<span>${esc(v.titre)}</span>`}
+        <b aria-hidden="true">${sens === 'prec' ? '←' : '→'}</b>
+      </a>`;
+
+    page.innerHTML = `
+      <section class="fiche-hero">
+        <div class="fiche-visuel">
+          <div class="fiche-image ${f.image ? '' : 'vide'}" data-num="${num(i)}" ${f.image ? `style="background-image:url('${esc(f.image)}')"` : ''}></div>
+        </div>
+        <div class="fiche-contenu">
+          <span class="fiche-num">${num(i)} / ${String(FILMS.length).padStart(2, '0')}</span>
+          <h1 class="fiche-logo">${f.logo ? `<img src="${esc(f.logo)}" alt="${esc(f.titre)}">` : esc(f.titre)}</h1>
+          <p class="fiche-meta">${esc(f.genre)} · ${esc(f.duree)} · ${esc(f.annee)}</p>
+          <p class="fiche-resume">${esc(f.resume)}</p>
+          <div class="fiche-boutons">
+            <button class="btn btn-plein" data-video="${esc(f.video)}">▶ Bande-annonce</button>
+            <a class="btn btn-contour" href="index.html#film-${i + 1}">← Tous les films</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="fiche-tech">
+        <div class="ligne-degrade"></div>
+        <dl>
+          <div><dt>Réalisation</dt><dd>${esc(f.realisation)}</dd></div>
+          <div><dt>Année</dt><dd>${esc(f.annee)}</dd></div>
+          <div><dt>Durée</dt><dd>${esc(f.duree)}</dd></div>
+          <div><dt>Pays</dt><dd>${esc(f.pays)}</dd></div>
+        </dl>
+        <div class="ligne-degrade"></div>
+      </section>
+
+      <section class="bloc synopsis revele">
+        <h2>Synopsis</h2>
+        <p>${esc(f.synopsis)}</p>
+      </section>
+
+      ${f.casting && f.casting.length ? `
+      <section class="bloc revele">
+        <h2>Distribution</h2>
+        <div>
+          <ul class="casting">${f.casting.map(n => `<li>${esc(n)}</li>`).join('')}</ul>
+        </div>
+      </section>` : ''}
+
+      ${f.recompense ? `
+      <section class="prix revele">
+        ${f.anneau ? `<img src="${esc(f.anneau)}" alt="">` : ''}
+        <span>Récompense</span>
+        <p>${esc(f.recompense)}</p>
+      </section>` : ''}
+
+      ${f.galerie && f.galerie.length ? `
+      <section class="galerie revele">${f.galerie.map(src => `<img src="${esc(src)}" alt="Image du film ${esc(f.titre)}" loading="lazy">`).join('')}</section>` : ''}
+
+      <nav class="voisins" aria-label="Autres films">${voisin(prec, 'prec')}${voisin(suiv, 'suiv')}</nav>`;
+
+    equilibrer('.fiche-logo img, .logo-voisin');
+
+    // Apparition des sections au défilement
+    const obs = new IntersectionObserver(entrees => entrees.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add('vu'); obs.unobserve(en.target); }
+    }), { threshold: 0.15 });
+    document.querySelectorAll('.revele').forEach(el => obs.observe(el));
+
+    // Effet de profondeur sur le visuel du haut
+    const image = page.querySelector('.fiche-image');
+    let attente = false;
+    const profondeur = () => { attente = false; image.style.transform = `translate3d(0, ${Math.min(scrollY, innerHeight) * 0.15}px, 0) scale(1.25)`; };
+    if (!calme) addEventListener('scroll', () => { if (!attente) { attente = true; requestAnimationFrame(profondeur); } }, { passive: true });
+  }
+
+  initCommun();
+}
+</script>
+</body>
+</html>

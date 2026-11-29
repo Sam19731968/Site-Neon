@@ -1,0 +1,68 @@
+/* =========================================================
+   STYLES COMMUNS À TOUTES LES PAGES
+   TES COULEURS ET POLICES : tout se change ici
+   ========================================================= */
+:root{
+  color-scheme: dark;
+  --fond:        #0a0a0c;   /* fond du site */
+  --texte:       #f4f1ea;   /* texte principal */
+  --texte-doux:  #a9a6a0;   /* texte secondaire */
+  --accent:      #ff2e88;   /* couleur néon principale (provisoire) */
+  --accent-2:    #22e4ff;   /* couleur néon secondaire (provisoire) */
+  --police-titre: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  --police-texte: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --marge: clamp(20px, 4vw, 56px);
+}
+
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth}
+body{background:var(--fond);color:var(--texte);font:16px/1.55 var(--police-texte);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent-2);outline-offset:3px}
+
+/* ---------- En-tête ---------- */
+.entete{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px var(--marge);transition:background .4s,backdrop-filter .4s}
+.entete.fonce{background:color-mix(in srgb,var(--fond) 70%,transparent);backdrop-filter:blur(10px)}
+.logo{display:block;line-height:0}
+.logo img{height:clamp(56px,7.5vw,84px);width:auto;transition:filter .3s}
+.logo:hover img{filter:drop-shadow(0 0 10px color-mix(in srgb,var(--accent) 60%,transparent))}
+.nav{display:flex;gap:clamp(14px,3vw,36px);font-size:14px;font-weight:500;text-transform:uppercase;letter-spacing:.1em}
+.nav a{position:relative;padding:12px 0}
+.nav a::after{content:"";position:absolute;left:0;bottom:6px;width:100%;height:2px;background:var(--accent);box-shadow:0 0 10px var(--accent);transform:scaleX(0);transform-origin:right;transition:transform .4s}
+.nav a:hover::after{transform:scaleX(1);transform-origin:left}
+
+/* ---------- Boutons ---------- */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:99px;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;transition:transform .25s,box-shadow .25s,background .25s,color .25s}
+.btn-plein{background:var(--accent);color:#0a0a0c;box-shadow:0 0 24px color-mix(in srgb,var(--accent) 60%,transparent)}
+.btn-plein:hover{transform:translateY(-2px);box-shadow:0 0 40px var(--accent)}
+.btn-contour{border:1px solid #ffffff55}
+.btn-contour:hover{border-color:var(--accent-2);color:var(--accent-2);box-shadow:0 0 18px color-mix(in srgb,var(--accent-2) 40%,transparent)}
+.c-film .btn-plein{background:linear-gradient(var(--fond),var(--fond)) padding-box,linear-gradient(90deg,var(--c1),var(--c2)) border-box;border:2px solid transparent;color:var(--texte);box-shadow:0 0 22px color-mix(in srgb,var(--c1) 45%,transparent)}
+.c-film .btn-plein:hover{box-shadow:0 0 36px color-mix(in srgb,var(--c2) 70%,transparent)}
+.c-film .btn-contour:hover{border-color:var(--c2);color:var(--c2);box-shadow:0 0 18px color-mix(in srgb,var(--c2) 40%,transparent)}
+
+/* ---------- Pied de page ---------- */
+.pied{border-top:1px solid #ffffff1f;padding:40px var(--marge);display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:14px;color:var(--texte-doux)}
+.pied nav{display:flex;gap:24px;flex-wrap:wrap}
+.pied a:hover{color:var(--texte)}
+
+/* ---------- Fenêtre bande-annonce ---------- */
+.modale{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px}
+.modale[hidden]{display:none}
+.modale-fond{position:absolute;inset:0;background:#000d;backdrop-filter:blur(6px)}
+.modale-boite{position:relative;width:min(960px,100%);aspect-ratio:16/9;background:#000;border:1px solid var(--accent);box-shadow:0 0 50px color-mix(in srgb,var(--accent) 45%,transparent);display:grid;place-items:center;text-align:center;padding:24px;animation:apparait .3s}
+.modale-boite iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.modale-fermer{position:absolute;top:-52px;right:0;width:44px;height:44px;font-size:30px}
+
+/* ---------- Animations ---------- */
+@keyframes monte{to{transform:none}}
+@keyframes apparait{from{opacity:0}to{opacity:1}}
+
+@media (max-width:700px){
+  .nav a:not(:last-child){display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}

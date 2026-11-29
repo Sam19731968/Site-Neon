@@ -7,40 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="commun.css">
 <style>
-/* =========================================================
-   TES COULEURS ET POLICES : tout se change ici
-   ========================================================= */
-:root{
-  color-scheme: dark;
-  --fond:        #0a0a0c;   /* fond du site */
-  --texte:       #f4f1ea;   /* texte principal */
-  --texte-doux:  #a9a6a0;   /* texte secondaire */
-  --accent:      #ff2e88;   /* couleur néon principale (provisoire) */
-  --accent-2:    #22e4ff;   /* couleur néon secondaire (provisoire) */
-  --police-titre: 'Anton', Impact, 'Arial Narrow', sans-serif;
-  --police-texte: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --marge: clamp(20px, 4vw, 56px);
-}
-
-*{box-sizing:border-box;margin:0;padding:0;min-width:0}
-html{scroll-behavior:smooth}
-body{background:var(--fond);color:var(--texte);font:16px/1.55 var(--police-texte);-webkit-font-smoothing:antialiased;overflow-x:clip}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-:focus-visible{outline:2px solid var(--accent-2);outline-offset:3px}
-
-/* ---------- En-tête ---------- */
-.entete{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px var(--marge);transition:background .4s,backdrop-filter .4s}
-.entete.fonce{background:color-mix(in srgb,var(--fond) 70%,transparent);backdrop-filter:blur(10px)}
-.logo{display:block;line-height:0}
-.logo img{height:clamp(56px,7.5vw,84px);width:auto;transition:filter .3s}
-.logo:hover img{filter:drop-shadow(0 0 10px color-mix(in srgb,var(--accent) 60%,transparent))}
-.nav{display:flex;gap:clamp(14px,3vw,36px);font-size:14px;font-weight:500;text-transform:uppercase;letter-spacing:.1em}
-.nav a{position:relative;padding:12px 0}
-.nav a::after{content:"";position:absolute;left:0;bottom:6px;width:100%;height:2px;background:var(--accent);box-shadow:0 0 10px var(--accent);transform:scaleX(0);transform-origin:right;transition:transform .4s}
-.nav a:hover::after{transform:scaleX(1);transform-origin:left}
-
+/* Styles propres à la page d'accueil (couleurs : voir commun.css) */
 /* ---------- Accueil ---------- */
 .accueil{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px var(--marge) 44px;position:relative;overflow:hidden}
 .accueil::before{content:"";position:absolute;inset:-20%;background:
@@ -104,11 +73,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .film-resume{margin-top:14px;font-size:17px;max-width:520px}
 .film:nth-child(even) .film-resume{margin-left:auto}
 .film-boutons{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:99px;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;transition:transform .25s,box-shadow .25s,background .25s,color .25s}
-.btn-plein{background:var(--accent);color:#0a0a0c;box-shadow:0 0 24px color-mix(in srgb,var(--accent) 60%,transparent)}
-.btn-plein:hover{transform:translateY(-2px);box-shadow:0 0 40px var(--accent)}
-.btn-contour{border:1px solid #ffffff55}
-.btn-contour:hover{border-color:var(--accent-2);color:var(--accent-2);box-shadow:0 0 18px color-mix(in srgb,var(--accent-2) 40%,transparent)}
 
 /* Repère latéral 1 → 8 */
 .repere{position:fixed;right:var(--marge);top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:6px;opacity:0;pointer-events:none;transition:opacity .4s}
@@ -120,11 +84,6 @@ body.dans-films .repere{opacity:1;pointer-events:auto}
 .compteur{position:fixed;left:var(--marge);bottom:20px;z-index:40;font-family:var(--police-titre);font-size:20px;opacity:0;transition:opacity .4s;display:none}
 body.dans-films .compteur{opacity:1}
 .compteur b{color:var(--c2,var(--accent));font-weight:400}
-
-/* ---------- Pied de page ---------- */
-.pied{border-top:1px solid #ffffff1f;padding:40px var(--marge);display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:14px;color:var(--texte-doux)}
-.pied nav{display:flex;gap:24px;flex-wrap:wrap}
-.pied a:hover{color:var(--texte)}
 
 /* ---------- Carrousel « Make your choice » ---------- */
 .choix{padding:clamp(80px,12vw,150px) 0 clamp(60px,8vw,110px);text-align:center;overflow:hidden}
@@ -152,23 +111,12 @@ body.dans-films .compteur{opacity:1}
 .fleche{width:52px;height:52px;border-radius:50%;border:1px solid #ffffff40;font-size:20px;transition:border-color .3s,box-shadow .3s}
 .fleche:hover{border-color:var(--texte);box-shadow:0 0 18px #ffffff30}
 
-/* ---------- Fenêtre bande-annonce ---------- */
-.modale{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px}
-.modale[hidden]{display:none}
-.modale-fond{position:absolute;inset:0;background:#000d;backdrop-filter:blur(6px)}
-.modale-boite{position:relative;width:min(960px,100%);aspect-ratio:16/9;background:#000;border:1px solid var(--accent);box-shadow:0 0 50px color-mix(in srgb,var(--accent) 45%,transparent);display:grid;place-items:center;text-align:center;padding:24px;animation:apparait .3s}
-.modale-boite iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.modale-fermer{position:absolute;top:-52px;right:0;width:44px;height:44px;font-size:30px}
-
 /* ---------- Animations ---------- */
-@keyframes monte{to{transform:none}}
-@keyframes apparait{from{opacity:0}to{opacity:1}}
 @keyframes respire{to{transform:translate(-4%,3%) scale(1.08)}}
 @keyframes goutte{0%,100%{transform:scaleY(.4);transform-origin:top}50%{transform:scaleY(1)}}
 @keyframes defile{to{transform:translateX(-50%)}}
 
 @media (max-width:700px){
-  .nav a:not(:last-child){display:none}
   .repere{display:none}
   .compteur{display:block}
   .film{padding-right:var(--marge);padding-bottom:72px}
@@ -177,9 +125,7 @@ body.dans-films .compteur{opacity:1}
   .film:nth-child(even) .film-resume{margin-left:0}
 }
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
   .ligne span,.accueil-bas,.film-contenu>*{transform:none;opacity:1}
-  html{scroll-behavior:auto}
 }
 </style>
 </head>
@@ -237,30 +183,11 @@ body.dans-films .compteur{opacity:1}
   </div>
 </div>
 
+<script src="films.js"></script>
+<script src="commun.js"></script>
 <script>
 {
-  /* =========================================================
-     TES 8 FILMS : remplace les textes ici.
-     logo : image du titre du film, affichée à la place du titre en texte
-     anneau : anneau coloré affiché après le logo dans le bandeau défilant
-     image : chemin de ton image, ex. "images/film1.jpg" (vide = visuel provisoire)
-     video : identifiant YouTube de la bande-annonce, ex. "dQw4w9WgXcQ"
-     couleurs : les deux couleurs du film (dégradé), en code hexadécimal
-     ========================================================= */
-  const films = [
-    { titre:"Perfect Days", annee:"2026", genre:"Thriller",        duree:"1h52", statut:"En salle",      resume:"Une nuit dans une ville qui ne s'éteint jamais.",               logo:"images/logos/01-perfect-days.webp", anneau:"images/anneaux/anneau-01.webp", image:"", video:"", couleurs:["#1631E8","#F1E565"] },
-    { titre:"Portrait of a Lady on Fire", annee:"2026", genre:"Drame",           duree:"1h47", statut:"Prochainement", resume:"Deux inconnus, un dernier train, une rencontre qui change tout.", logo:"images/logos/02-portrait-of-a-lady-on-fire.webp", anneau:"images/anneaux/anneau-02.webp", image:"", video:"", couleurs:["#F9ED50","#C191E8"] },
-    { titre:"Anora", annee:"2025", genre:"Action",          duree:"2h05", statut:"Disponible",    resume:"Une course sans retour à travers le pays.",                      logo:"images/logos/03-anora.webp", anneau:"images/anneaux/anneau-03.webp", image:"", video:"", couleurs:["#A242ED","#B8F198"] },
-    { titre:"Parasite", annee:"2026", genre:"Science-fiction", duree:"1h58", statut:"12 déc. 2026",  resume:"Le dernier signal d'une station perdue en orbite.",              logo:"images/logos/04-parasite.webp", anneau:"images/anneaux/anneau-04.webp", image:"", video:"", couleurs:["#BBF5A0","#E980AE"] },
-    { titre:"Hope", annee:"2025", genre:"Mystère",         duree:"1h41", statut:"Disponible",    resume:"Une radio, une fréquence oubliée, une voix familière.",          logo:"images/logos/05-hope.webp", anneau:"images/anneaux/anneau-05.webp", image:"", video:"", couleurs:["#E58F5F","#60D0F3"] },
-    { titre:"Anatomie d'une chute", annee:"2026", genre:"Romance",         duree:"1h36", statut:"En salle",      resume:"Un été, une ville côtière et un amour inattendu.",               logo:"images/logos/06-anatomie-d-une-chute.webp", anneau:"images/anneaux/anneau-06.webp", image:"", video:"", couleurs:["#92D8D6","#E23331"] },
-    { titre:"Triangle of Sadness", annee:"2026", genre:"Horreur",         duree:"1h33", statut:"Prochainement", resume:"Quand l'horloge s'arrête, la nuit commence vraiment.",           logo:"images/logos/07-triangle-of-sadness.webp", anneau:"images/anneaux/anneau-07.webp", image:"", video:"", couleurs:["#70F1F6","#E38B98"] },
-    { titre:"The Worst Person in the World", annee:"2025", genre:"Polar",           duree:"1h55", statut:"Disponible",    resume:"Un détective, une enseigne qui clignote et un secret enfoui.",   logo:"images/logos/08-the-worst-person-in-the-world.webp", anneau:"images/anneaux/anneau-08.webp", image:"", video:"", couleurs:["#E18FC0","#69E345"] }
-  ];
-
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const hex = c => /^#[0-9a-f]{3,8}$/i.test(c) ? c : '#ffffff';
-  const num = i => String(i + 1).padStart(2, '0');
+  const films = FILMS;
   const total = String(films.length).padStart(2, '0');
 
   // Films
@@ -278,7 +205,7 @@ body.dans-films .compteur{opacity:1}
         <p class="film-resume">${esc(f.resume)}</p>
         <div class="film-boutons">
           <button class="btn btn-plein" data-video="${esc(f.video)}">▶ Bande-annonce</button>
-          <a class="btn btn-contour" href="#film-${i + 1}">En savoir plus</a>
+          <a class="btn btn-contour" href="${pageFilm(f)}">En savoir plus</a>
         </div>
       </div>
     </article>`).join('');
@@ -288,11 +215,6 @@ body.dans-films .compteur{opacity:1}
     ? `<span class="bandeau-element"><img class="logo-film" src="${esc(f.logo)}" alt="">${f.anneau ? `<img class="anneau" src="${esc(f.anneau)}" alt="">` : ''}</span>`
     : `<span class="bandeau-element">${esc(f.titre)}</span>`).join('');
   document.getElementById('bandeau').innerHTML = titres + titres;
-  // Taille visuelle homogène : les logos hauts sont agrandis, les logos très larges réduits
-  const equilibrer = selecteur => document.querySelectorAll(selecteur).forEach(img => {
-    const ajuster = () => { if (img.naturalWidth) img.style.setProperty('--k', Math.min(1.7, Math.max(0.75, Math.sqrt(3 / (img.naturalWidth / img.naturalHeight)))).toFixed(2)); };
-    img.complete ? ajuster() : img.addEventListener('load', ajuster);
-  });
   equilibrer('.bandeau-element .logo-film');
 
   // Repère latéral
@@ -325,12 +247,9 @@ body.dans-films .compteur{opacity:1}
   obsZone.observe(zone);
 
   // Effet de profondeur (parallaxe) sur les images + en-tête foncé
-  const entete = document.getElementById('entete');
-  const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let enAttente = false;
   const majDefilement = () => {
     enAttente = false;
-    entete.classList.toggle('fonce', scrollY > 80);
     if (calme) return;
     const h = innerHeight;
     panneaux.forEach(p => {
@@ -410,25 +329,9 @@ body.dans-films .compteur{opacity:1}
   allerCarte(3, 'auto');
   courber();
 
-  // Bande-annonce
-  const modale = document.getElementById('modale');
-  const video = document.getElementById('modale-video');
-  const ouvrir = id => {
-    video.innerHTML = id
-      ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="Bande-annonce"></iframe>`
-      : `<p>La bande-annonce de ce film n'a pas encore été ajoutée.</p>`;
-    modale.hidden = false;
-  };
-  const fermer = () => { modale.hidden = true; video.innerHTML = ''; };
-  document.addEventListener('click', e => {
-    const b = e.target.closest('[data-video]');
-    if (b) ouvrir(b.dataset.video);
-    if (e.target.closest('[data-fermer]')) fermer();
-  });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && !modale.hidden) fermer(); });
 
 
-  document.getElementById('annee').textContent = new Date().getFullYear();
+  initCommun();
 }
 </script>
 </body>
