@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Site Neon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   TES COULEURS ET POLICES : tout se change ici
+   ========================================================= */
+:root{
+  color-scheme: dark;
+  --fond:        #0a0a0c;   /* fond du site */
+  --texte:       #f4f1ea;   /* texte principal */
+  --texte-doux:  #a9a6a0;   /* texte secondaire */
+  --accent:      #ff2e88;   /* couleur néon principale (provisoire) */
+  --accent-2:    #22e4ff;   /* couleur néon secondaire (provisoire) */
+  --police-titre: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  --police-texte: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --marge: clamp(20px, 4vw, 56px);
+}
+
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth}
+body{background:var(--fond);color:var(--texte);font:16px/1.55 var(--police-texte);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent-2);outline-offset:3px}
+
+/* ---------- En-tête ---------- */
+.entete{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px var(--marge);transition:background .4s,backdrop-filter .4s}
+.entete.fonce{background:color-mix(in srgb,var(--fond) 70%,transparent);backdrop-filter:blur(10px)}
+.logo{font-family:var(--police-titre);font-size:26px;letter-spacing:.03em;text-transform:uppercase}
+.logo span{color:var(--accent);text-shadow:0 0 14px var(--accent)}
+.nav{display:flex;gap:clamp(14px,3vw,36px);font-size:14px;font-weight:500;text-transform:uppercase;letter-spacing:.1em}
+.nav a{position:relative;padding:12px 0}
+.nav a::after{content:"";position:absolute;left:0;bottom:6px;width:100%;height:2px;background:var(--accent);box-shadow:0 0 10px var(--accent);transform:scaleX(0);transform-origin:right;transition:transform .4s}
+.nav a:hover::after{transform:scaleX(1);transform-origin:left}
+
+/* ---------- Accueil ---------- */
+.accueil{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px var(--marge) 44px;position:relative;overflow:hidden}
+.accueil::before{content:"";position:absolute;inset:-20%;background:
+  radial-gradient(40% 35% at 75% 30%,color-mix(in srgb,var(--accent) 35%,transparent),transparent 70%),
+  radial-gradient(35% 30% at 20% 75%,color-mix(in srgb,var(--accent-2) 22%,transparent),transparent 70%);
+  filter:blur(40px);animation:respire 9s ease-in-out infinite alternate;z-index:-1}
+.accueil h1{font-family:var(--police-titre);font-weight:400;font-size:clamp(68px,17vw,280px);line-height:.86;text-transform:uppercase}
+.ligne{display:block;overflow:hidden}
+.ligne span{display:block;transform:translateY(105%);animation:monte 1.1s cubic-bezier(.2,.8,.2,1) forwards}
+.ligne:nth-child(2) span{animation-delay:.15s;color:transparent;-webkit-text-stroke:2px var(--accent);filter:drop-shadow(0 0 12px var(--accent))}
+.accueil-bas{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:32px;flex-wrap:wrap;opacity:0;animation:apparait 1s .7s forwards}
+.accueil-bas p{max-width:440px;color:var(--texte-doux);font-size:17px}
+.defiler{display:flex;align-items:center;gap:12px;font-size:13px;text-transform:uppercase;letter-spacing:.14em}
+.defiler i{width:1px;height:48px;background:linear-gradient(var(--accent),transparent);animation:goutte 1.8s ease-in-out infinite}
+
+/* ---------- Bandeau défilant ---------- */
+.bandeau{border-block:1px solid #ffffff1f;padding:18px 0;overflow:hidden;white-space:nowrap}
+.bandeau-piste{display:inline-flex;animation:defile 40s linear infinite}
+.bandeau span{font-family:var(--police-titre);font-size:clamp(28px,4vw,52px);text-transform:uppercase;padding-right:48px}
+.bandeau span:nth-child(even){color:transparent;-webkit-text-stroke:1px var(--texte)}
+.bandeau span::after{content:"✦";color:var(--accent);margin-left:48px;-webkit-text-stroke:0;text-shadow:0 0 10px var(--accent)}
+
+/* ---------- Déroulé des films ---------- */
+.films-intro{padding:clamp(80px,12vw,160px) var(--marge) 40px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.films-intro h2{font-family:var(--police-titre);font-weight:400;font-size:clamp(48px,9vw,140px);line-height:.9;text-transform:uppercase}
+.films-intro p{color:var(--texte-doux);max-width:360px}
+
+.film{position:relative;height:100svh;min-height:560px;overflow:hidden;display:flex;align-items:flex-end;padding:0 var(--marge) clamp(48px,8vh,96px)}
+.film-visuel{position:absolute;inset:0;overflow:hidden}
+.film-image{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.3);will-change:transform}
+.film-image.vide{background:
+  radial-gradient(60% 50% at 70% 35%,hsl(var(--teinte) 90% 55% / .55),transparent 70%),
+  radial-gradient(50% 45% at 25% 80%,hsl(calc(var(--teinte) + 60) 90% 50% / .35),transparent 70%),
+  linear-gradient(160deg,hsl(var(--teinte) 40% 12%),#050506)}
+.film-image.vide::after{content:attr(data-num);position:absolute;right:4vw;top:50%;transform:translateY(-50%);font-family:var(--police-titre);font-size:min(55vh,40vw);line-height:1;color:transparent;-webkit-text-stroke:2px hsl(var(--teinte) 90% 65% / .5)}
+.film-visuel::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--fond) 2%,transparent 55%),linear-gradient(to right,#000a,transparent 60%)}
+.film:nth-child(even) .film-visuel::after{background:linear-gradient(to top,var(--fond) 2%,transparent 55%),linear-gradient(to left,#000a,transparent 60%)}
+.film:nth-child(even){justify-content:flex-end;text-align:right}
+.film:nth-child(even) .film-boutons,.film:nth-child(even) .film-haut{justify-content:flex-end}
+.film:nth-child(even) .film-image.vide::after{right:auto;left:4vw}
+
+.film-contenu{position:relative;max-width:640px}
+.film-contenu>*{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.film.visible .film-contenu>*{opacity:1;transform:none}
+.film.visible .film-contenu>:nth-child(2){transition-delay:.08s}
+.film.visible .film-contenu>:nth-child(3){transition-delay:.16s}
+.film.visible .film-contenu>:nth-child(4){transition-delay:.24s}
+.film.visible .film-contenu>:nth-child(5){transition-delay:.32s}
+.film-haut{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.film-num{font-family:var(--police-titre);font-size:20px;color:var(--texte-doux)}
+.statut{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;padding:6px 12px;border:1px solid var(--accent);color:var(--accent);border-radius:99px;box-shadow:0 0 12px color-mix(in srgb,var(--accent) 45%,transparent) inset}
+.film-titre{font-family:var(--police-titre);font-weight:400;font-size:clamp(52px,9vw,128px);line-height:.92;text-transform:uppercase;text-wrap:balance}
+.film-infos{margin-top:12px;color:var(--texte-doux);font-size:15px}
+.film-resume{margin-top:14px;font-size:17px;max-width:520px}
+.film:nth-child(even) .film-resume{margin-left:auto}
+.film-boutons{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:99px;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;transition:transform .25s,box-shadow .25s,background .25s,color .25s}
+.btn-plein{background:var(--accent);color:#0a0a0c;box-shadow:0 0 24px color-mix(in srgb,var(--accent) 60%,transparent)}
+.btn-plein:hover{transform:translateY(-2px);box-shadow:0 0 40px var(--accent)}
+.btn-contour{border:1px solid #ffffff55}
+.btn-contour:hover{border-color:var(--accent-2);color:var(--accent-2);box-shadow:0 0 18px color-mix(in srgb,var(--accent-2) 40%,transparent)}
+
+/* Repère latéral 1 → 8 */
+.repere{position:fixed;right:var(--marge);top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:6px;opacity:0;pointer-events:none;transition:opacity .4s}
+body.dans-films .repere{opacity:1;pointer-events:auto}
+.repere button{display:flex;align-items:center;justify-content:flex-end;gap:10px;min-height:28px;font-size:12px;font-weight:700;color:var(--texte-doux)}
+.repere button i{width:14px;height:2px;background:currentColor;transition:width .3s,background .3s,box-shadow .3s}
+.repere button.actif{color:var(--texte)}
+.repere button.actif i{width:36px;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.compteur{position:fixed;left:var(--marge);bottom:24px;z-index:40;font-family:var(--police-titre);font-size:22px;opacity:0;transition:opacity .4s}
+body.dans-films .compteur{opacity:1}
+.compteur b{color:var(--accent);font-weight:400}
+
+/* ---------- Newsletter + pied de page ---------- */
+.lettre{padding:clamp(80px,12vw,160px) var(--marge);text-align:center}
+.lettre h2{font-family:var(--police-titre);font-weight:400;font-size:clamp(44px,8vw,110px);line-height:.95;text-transform:uppercase}
+.lettre p{color:var(--texte-doux);margin:16px auto 32px;max-width:460px}
+.lettre form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;max-width:520px;margin:0 auto}
+.lettre input{flex:1 1 260px;min-height:52px;padding:0 22px;border-radius:99px;border:1px solid #ffffff33;background:#ffffff0d;color:var(--texte);font-size:16px}
+.lettre input:focus{outline:none;border-color:var(--accent-2);box-shadow:0 0 16px color-mix(in srgb,var(--accent-2) 35%,transparent)}
+.merci{margin-top:18px;color:var(--accent-2);min-height:1.5em}
+.pied{border-top:1px solid #ffffff1f;padding:40px var(--marge);display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:14px;color:var(--texte-doux)}
+.pied nav{display:flex;gap:24px;flex-wrap:wrap}
+.pied a:hover{color:var(--texte)}
+
+/* ---------- Fenêtre bande-annonce ---------- */
+.modale{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px}
+.modale[hidden]{display:none}
+.modale-fond{position:absolute;inset:0;background:#000d;backdrop-filter:blur(6px)}
+.modale-boite{position:relative;width:min(960px,100%);aspect-ratio:16/9;background:#000;border:1px solid var(--accent);box-shadow:0 0 50px color-mix(in srgb,var(--accent) 45%,transparent);display:grid;place-items:center;text-align:center;padding:24px;animation:apparait .3s}
+.modale-boite iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.modale-fermer{position:absolute;top:-52px;right:0;width:44px;height:44px;font-size:30px}
+
+/* ---------- Animations ---------- */
+@keyframes monte{to{transform:none}}
+@keyframes apparait{from{opacity:0}to{opacity:1}}
+@keyframes respire{to{transform:translate(-4%,3%) scale(1.08)}}
+@keyframes goutte{0%,100%{transform:scaleY(.4);transform-origin:top}50%{transform:scaleY(1)}}
+@keyframes defile{to{transform:translateX(-50%)}}
+
+@media (max-width:700px){
+  .nav a:not(:last-child){display:none}
+  .repere{display:none}
+  .film:nth-child(even){justify-content:flex-start;text-align:left}
+  .film:nth-child(even) .film-boutons,.film:nth-child(even) .film-haut{justify-content:flex-start}
+  .film:nth-child(even) .film-resume{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .ligne span,.accueil-bas,.film-contenu>*{transform:none;opacity:1}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="entete" id="entete">
+  <a href="#" class="logo">Site<span>Neon</span></a>
+  <nav class="nav">
+    <a href="#films">Films</a>
+    <a href="#lettre">Newsletter</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section class="accueil">
+    <h1><span class="ligne"><span>Le cinéma</span></span><span class="ligne"><span>en néon</span></span></h1>
+    <div class="accueil-bas">
+      <p>Huit films, huit univers. Faites défiler pour découvrir la sélection.</p>
+      <div class="defiler"><i></i>Défiler</div>
+    </div>
+  </section>
+
+  <div class="bandeau" aria-hidden="true"><div class="bandeau-piste" id="bandeau"></div></div>
+
+  <section id="films">
+    <div class="films-intro">
+      <h2>La sélection</h2>
+      <p>Textes et visuels provisoires : ils seront remplacés par tes films et tes images.</p>
+    </div>
+    <div id="liste-films"></div>
+  </section>
+
+  <section class="lettre" id="lettre">
+    <h2>Restez<br>dans la lumière</h2>
+    <p>Sorties, avant-premières et bandes-annonces, directement dans votre boîte mail.</p>
+    <form id="form-lettre">
+      <input type="email" required placeholder="Votre adresse e-mail" aria-label="Adresse e-mail">
+      <button class="btn btn-plein" type="submit">S'inscrire</button>
+    </form>
+    <p class="merci" id="merci" aria-live="polite"></p>
+  </section>
+</main>
+
+<footer class="pied" id="contact">
+  <span>© <span id="annee"></span> Site Neon</span>
+  <nav><a href="#films">Films</a><a href="#lettre">Newsletter</a><a href="#">Mentions légales</a><a href="#">Contact</a></nav>
+</footer>
+
+<nav class="repere" id="repere" aria-label="Aller à un film"></nav>
+<div class="compteur" aria-hidden="true"><b id="compteur">01</b> / 08</div>
+
+<div class="modale" id="modale" hidden>
+  <div class="modale-fond" data-fermer></div>
+  <div class="modale-boite" role="dialog" aria-modal="true" aria-label="Bande-annonce">
+    <button class="modale-fermer" data-fermer aria-label="Fermer">×</button>
+    <div id="modale-video"></div>
+  </div>
+</div>
+
+<script>
+{
+  /* =========================================================
+     TES 8 FILMS : remplace les textes ici.
+     image : chemin de ton image, ex. "images/film1.jpg" (vide = visuel provisoire)
+     video : identifiant YouTube de la bande-annonce, ex. "dQw4w9WgXcQ"
+     ========================================================= */
+  const films = [
+    { titre:"Nuit électrique",  annee:"2026", genre:"Thriller",        duree:"1h52", statut:"En salle",      resume:"Une nuit dans une ville qui ne s'éteint jamais.",               image:"", video:"", teinte:330 },
+    { titre:"Les heures bleues",annee:"2026", genre:"Drame",           duree:"1h47", statut:"Prochainement", resume:"Deux inconnus, un dernier train, une rencontre qui change tout.", image:"", video:"", teinte:200 },
+    { titre:"Asphalte",         annee:"2025", genre:"Action",          duree:"2h05", statut:"Disponible",    resume:"Une course sans retour à travers le pays.",                      image:"", video:"", teinte:20  },
+    { titre:"Lumière froide",   annee:"2026", genre:"Science-fiction", duree:"1h58", statut:"12 déc. 2026",  resume:"Le dernier signal d'une station perdue en orbite.",              image:"", video:"", teinte:180 },
+    { titre:"Dernier signal",   annee:"2025", genre:"Mystère",         duree:"1h41", statut:"Disponible",    resume:"Une radio, une fréquence oubliée, une voix familière.",          image:"", video:"", teinte:270 },
+    { titre:"Pluie rose",       annee:"2026", genre:"Romance",         duree:"1h36", statut:"En salle",      resume:"Un été, une ville côtière et un amour inattendu.",               image:"", video:"", teinte:310 },
+    { titre:"Minuit zéro",      annee:"2026", genre:"Horreur",         duree:"1h33", statut:"Prochainement", resume:"Quand l'horloge s'arrête, la nuit commence vraiment.",           image:"", video:"", teinte:0   },
+    { titre:"Ombres néon",      annee:"2025", genre:"Polar",           duree:"1h55", statut:"Disponible",    resume:"Un détective, une enseigne qui clignote et un secret enfoui.",   image:"", video:"", teinte:160 }
+  ];
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const num = i => String(i + 1).padStart(2, '0');
+  const total = String(films.length).padStart(2, '0');
+
+  // Films
+  document.getElementById('liste-films').innerHTML = films.map((f, i) => `
+    <article class="film" id="film-${i + 1}" data-index="${i}" style="--teinte:${Number(f.teinte) || 0}">
+      <div class="film-visuel">
+        <div class="film-image ${f.image ? '' : 'vide'}" data-num="${num(i)}" ${f.image ? `style="background-image:url('${esc(f.image)}')"` : ''}></div>
+      </div>
+      <div class="film-contenu">
+        <div class="film-haut"><span class="film-num">${num(i)} / ${total}</span><span class="statut">${esc(f.statut)}</span></div>
+        <h3 class="film-titre">${esc(f.titre)}</h3>
+        <p class="film-infos">${esc(f.annee)} · ${esc(f.genre)} · ${esc(f.duree)}</p>
+        <p class="film-resume">${esc(f.resume)}</p>
+        <div class="film-boutons">
+          <button class="btn btn-plein" data-video="${esc(f.video)}">▶ Bande-annonce</button>
+          <a class="btn btn-contour" href="#film-${i + 1}">En savoir plus</a>
+        </div>
+      </div>
+    </article>`).join('');
+
+  // Bandeau défilant (titres répétés deux fois pour une boucle continue)
+  const titres = films.map(f => `<span>${esc(f.titre)}</span>`).join('');
+  document.getElementById('bandeau').innerHTML = titres + titres;
+
+  // Repère latéral
+  const repere = document.getElementById('repere');
+  repere.innerHTML = films.map((f, i) => `<button data-aller="${i + 1}" aria-label="${esc(f.titre)}">${num(i)}<i></i></button>`).join('');
+  repere.addEventListener('click', e => {
+    const b = e.target.closest('[data-aller]');
+    if (b) document.getElementById('film-' + b.dataset.aller).scrollIntoView({ behavior: 'smooth' });
+  });
+
+  // Apparition des textes + film actif
+  const panneaux = [...document.querySelectorAll('.film')];
+  const compteur = document.getElementById('compteur');
+  const obsFilms = new IntersectionObserver(entrees => {
+    entrees.forEach(en => {
+      if (!en.isIntersecting) return;
+      en.target.classList.add('visible');
+      const i = Number(en.target.dataset.index);
+      compteur.textContent = num(i);
+      repere.querySelectorAll('button').forEach((b, j) => b.classList.toggle('actif', j === i));
+    });
+  }, { threshold: 0.5 });
+  panneaux.forEach(p => obsFilms.observe(p));
+
+  // Affiche le repère seulement pendant le déroulé
+  const zone = document.getElementById('liste-films');
+  const obsZone = new IntersectionObserver(([en]) => document.body.classList.toggle('dans-films', en.isIntersecting), { rootMargin: '-40% 0px -40% 0px' });
+  obsZone.observe(zone);
+
+  // Effet de profondeur (parallaxe) sur les images + en-tête foncé
+  const entete = document.getElementById('entete');
+  const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let enAttente = false;
+  const majDefilement = () => {
+    enAttente = false;
+    entete.classList.toggle('fonce', scrollY > 80);
+    if (calme) return;
+    const h = innerHeight;
+    panneaux.forEach(p => {
+      const r = p.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > h) return;
+      p.querySelector('.film-image').style.transform = `translate3d(0, ${(-r.top / h) * 12}%, 0) scale(1.3)`;
+    });
+  };
+  addEventListener('scroll', () => { if (!enAttente) { enAttente = true; requestAnimationFrame(majDefilement); } }, { passive: true });
+  majDefilement();
+
+  // Bande-annonce
+  const modale = document.getElementById('modale');
+  const video = document.getElementById('modale-video');
+  const ouvrir = id => {
+    video.innerHTML = id
+      ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="Bande-annonce"></iframe>`
+      : `<p>La bande-annonce de ce film n'a pas encore été ajoutée.</p>`;
+    modale.hidden = false;
+  };
+  const fermer = () => { modale.hidden = true; video.innerHTML = ''; };
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-video]');
+    if (b) ouvrir(b.dataset.video);
+    if (e.target.closest('[data-fermer]')) fermer();
+  });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !modale.hidden) fermer(); });
+
+  // Newsletter (pas encore reliée à un service d'envoi)
+  document.getElementById('form-lettre').addEventListener('submit', e => {
+    e.preventDefault();
+    document.getElementById('merci').textContent = 'Merci ! (Provisoire : l\'inscription sera active une fois un service d\'e-mail relié.)';
+    e.target.reset();
+  });
+
+  document.getElementById('annee').textContent = new Date().getFullYear();
+}
+</script>
+</body>
+</html>
