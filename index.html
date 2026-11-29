@@ -34,7 +34,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .entete{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px var(--marge);transition:background .4s,backdrop-filter .4s}
 .entete.fonce{background:color-mix(in srgb,var(--fond) 70%,transparent);backdrop-filter:blur(10px)}
 .logo{display:block;line-height:0}
-.logo img{height:clamp(44px,6vw,64px);width:auto;transition:filter .3s}
+.logo img{height:clamp(56px,7.5vw,84px);width:auto;transition:filter .3s}
 .logo:hover img{filter:drop-shadow(0 0 10px color-mix(in srgb,var(--accent) 60%,transparent))}
 .nav{display:flex;gap:clamp(14px,3vw,36px);font-size:14px;font-weight:500;text-transform:uppercase;letter-spacing:.1em}
 .nav a{position:relative;padding:12px 0}
@@ -60,8 +60,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .bandeau{border-block:1px solid #ffffff1f;padding:18px 0;overflow:hidden;white-space:nowrap}
 .bandeau-piste{display:inline-flex;animation:defile 40s linear infinite}
 .bandeau-element{display:inline-flex;align-items:center;flex:none}
-.bandeau-element img{height:calc(clamp(40px,4.6vw,62px) * var(--k,1));width:auto;max-width:none;display:block}
-.bandeau-element::after{content:"✦";font-size:clamp(20px,2.4vw,32px);color:var(--accent);margin:0 clamp(28px,4vw,56px);text-shadow:0 0 10px var(--accent)}
+.bandeau-element .logo-film{height:calc(clamp(40px,4.6vw,62px) * var(--k,1));width:auto;max-width:none;display:block}
+.bandeau-element .anneau{height:calc(clamp(40px,4.6vw,62px) * 1.25);width:auto;display:block;margin:0 clamp(28px,4vw,56px);filter:drop-shadow(0 0 12px rgba(255,255,255,.12))}
 
 /* ---------- Déroulé des films ---------- */
 .films-intro{padding:clamp(80px,12vw,160px) var(--marge) 40px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
@@ -143,6 +143,8 @@ body.dans-films .compteur{opacity:1}
 .carte-titre,.carte-info{position:relative;z-index:1}
 .carte .carte-num{position:absolute;z-index:1;top:18px;left:20px;font-size:12px;font-weight:700;letter-spacing:.1em}
 .carte-titre{font-family:'Instrument Serif',Georgia,serif;font-size:clamp(26px,2.5vw,34px);line-height:1.05;text-wrap:balance}
+.carte-logo{display:flex;justify-content:center;width:100%}
+.carte-logo img{display:block;width:auto;height:auto;max-width:88%;max-height:calc(clamp(54px,6vw,84px) * var(--k,1));pointer-events:none}
 .carte-info{margin-top:8px;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
 .carte.centre{box-shadow:0 0 50px color-mix(in srgb,var(--c1) 40%,transparent)}
 .carte.centre:hover .carte-fond{transform:scale(1.07)}
@@ -240,19 +242,20 @@ body.dans-films .compteur{opacity:1}
   /* =========================================================
      TES 8 FILMS : remplace les textes ici.
      logo : image du titre du film, affichée à la place du titre en texte
+     anneau : anneau coloré affiché après le logo dans le bandeau défilant
      image : chemin de ton image, ex. "images/film1.jpg" (vide = visuel provisoire)
      video : identifiant YouTube de la bande-annonce, ex. "dQw4w9WgXcQ"
      couleurs : les deux couleurs du film (dégradé), en code hexadécimal
      ========================================================= */
   const films = [
-    { titre:"Perfect Days", annee:"2026", genre:"Thriller",        duree:"1h52", statut:"En salle",      resume:"Une nuit dans une ville qui ne s'éteint jamais.",               logo:"images/logos/01-perfect-days.webp", image:"", video:"", couleurs:["#1631E8","#F1E565"] },
-    { titre:"Portrait of a Lady on Fire", annee:"2026", genre:"Drame",           duree:"1h47", statut:"Prochainement", resume:"Deux inconnus, un dernier train, une rencontre qui change tout.", logo:"images/logos/02-portrait-of-a-lady-on-fire.webp", image:"", video:"", couleurs:["#F9ED50","#C191E8"] },
-    { titre:"Anora", annee:"2025", genre:"Action",          duree:"2h05", statut:"Disponible",    resume:"Une course sans retour à travers le pays.",                      logo:"images/logos/03-anora.webp", image:"", video:"", couleurs:["#A242ED","#B8F198"] },
-    { titre:"Parasite", annee:"2026", genre:"Science-fiction", duree:"1h58", statut:"12 déc. 2026",  resume:"Le dernier signal d'une station perdue en orbite.",              logo:"images/logos/04-parasite.webp", image:"", video:"", couleurs:["#BBF5A0","#E980AE"] },
-    { titre:"Hope", annee:"2025", genre:"Mystère",         duree:"1h41", statut:"Disponible",    resume:"Une radio, une fréquence oubliée, une voix familière.",          logo:"images/logos/05-hope.webp", image:"", video:"", couleurs:["#E58F5F","#60D0F3"] },
-    { titre:"Anatomie d'une chute", annee:"2026", genre:"Romance",         duree:"1h36", statut:"En salle",      resume:"Un été, une ville côtière et un amour inattendu.",               logo:"images/logos/06-anatomie-d-une-chute.webp", image:"", video:"", couleurs:["#92D8D6","#E23331"] },
-    { titre:"Triangle of Sadness", annee:"2026", genre:"Horreur",         duree:"1h33", statut:"Prochainement", resume:"Quand l'horloge s'arrête, la nuit commence vraiment.",           logo:"images/logos/07-triangle-of-sadness.webp", image:"", video:"", couleurs:["#70F1F6","#E38B98"] },
-    { titre:"The Worst Person in the World", annee:"2025", genre:"Polar",           duree:"1h55", statut:"Disponible",    resume:"Un détective, une enseigne qui clignote et un secret enfoui.",   logo:"images/logos/08-the-worst-person-in-the-world.webp", image:"", video:"", couleurs:["#E18FC0","#69E345"] }
+    { titre:"Perfect Days", annee:"2026", genre:"Thriller",        duree:"1h52", statut:"En salle",      resume:"Une nuit dans une ville qui ne s'éteint jamais.",               logo:"images/logos/01-perfect-days.webp", anneau:"images/anneaux/anneau-01.webp", image:"", video:"", couleurs:["#1631E8","#F1E565"] },
+    { titre:"Portrait of a Lady on Fire", annee:"2026", genre:"Drame",           duree:"1h47", statut:"Prochainement", resume:"Deux inconnus, un dernier train, une rencontre qui change tout.", logo:"images/logos/02-portrait-of-a-lady-on-fire.webp", anneau:"images/anneaux/anneau-02.webp", image:"", video:"", couleurs:["#F9ED50","#C191E8"] },
+    { titre:"Anora", annee:"2025", genre:"Action",          duree:"2h05", statut:"Disponible",    resume:"Une course sans retour à travers le pays.",                      logo:"images/logos/03-anora.webp", anneau:"images/anneaux/anneau-03.webp", image:"", video:"", couleurs:["#A242ED","#B8F198"] },
+    { titre:"Parasite", annee:"2026", genre:"Science-fiction", duree:"1h58", statut:"12 déc. 2026",  resume:"Le dernier signal d'une station perdue en orbite.",              logo:"images/logos/04-parasite.webp", anneau:"images/anneaux/anneau-04.webp", image:"", video:"", couleurs:["#BBF5A0","#E980AE"] },
+    { titre:"Hope", annee:"2025", genre:"Mystère",         duree:"1h41", statut:"Disponible",    resume:"Une radio, une fréquence oubliée, une voix familière.",          logo:"images/logos/05-hope.webp", anneau:"images/anneaux/anneau-05.webp", image:"", video:"", couleurs:["#E58F5F","#60D0F3"] },
+    { titre:"Anatomie d'une chute", annee:"2026", genre:"Romance",         duree:"1h36", statut:"En salle",      resume:"Un été, une ville côtière et un amour inattendu.",               logo:"images/logos/06-anatomie-d-une-chute.webp", anneau:"images/anneaux/anneau-06.webp", image:"", video:"", couleurs:["#92D8D6","#E23331"] },
+    { titre:"Triangle of Sadness", annee:"2026", genre:"Horreur",         duree:"1h33", statut:"Prochainement", resume:"Quand l'horloge s'arrête, la nuit commence vraiment.",           logo:"images/logos/07-triangle-of-sadness.webp", anneau:"images/anneaux/anneau-07.webp", image:"", video:"", couleurs:["#70F1F6","#E38B98"] },
+    { titre:"The Worst Person in the World", annee:"2025", genre:"Polar",           duree:"1h55", statut:"Disponible",    resume:"Un détective, une enseigne qui clignote et un secret enfoui.",   logo:"images/logos/08-the-worst-person-in-the-world.webp", anneau:"images/anneaux/anneau-08.webp", image:"", video:"", couleurs:["#E18FC0","#69E345"] }
   ];
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -267,11 +270,11 @@ body.dans-films .compteur{opacity:1}
         <div class="film-image ${f.image ? '' : 'vide'}" data-num="${num(i)}" ${f.image ? `style="background-image:url('${esc(f.image)}')"` : ''}></div>
       </div>
       <div class="film-contenu">
-        <div class="film-haut"><span class="film-num">${num(i)} / ${total}</span><span class="statut">${esc(f.statut)}</span></div>
+        <div class="film-haut"><span class="film-num">${num(i)} / ${total}</span></div>
         ${f.logo
           ? `<h3 class="film-titre film-logo"><img src="${esc(f.logo)}" alt="${esc(f.titre)}"></h3>`
           : `<h3 class="film-titre">${esc(f.titre)}</h3>`}
-        <p class="film-infos">${esc(f.annee)} · ${esc(f.genre)} · ${esc(f.duree)}</p>
+        <p class="film-infos">${esc(f.genre)} · ${esc(f.duree)}</p>
         <p class="film-resume">${esc(f.resume)}</p>
         <div class="film-boutons">
           <button class="btn btn-plein" data-video="${esc(f.video)}">▶ Bande-annonce</button>
@@ -282,14 +285,15 @@ body.dans-films .compteur{opacity:1}
 
   // Bandeau défilant (titres répétés deux fois pour une boucle continue)
   const titres = films.map(f => f.logo
-    ? `<span class="bandeau-element"><img src="${esc(f.logo)}" alt=""></span>`
+    ? `<span class="bandeau-element"><img class="logo-film" src="${esc(f.logo)}" alt="">${f.anneau ? `<img class="anneau" src="${esc(f.anneau)}" alt="">` : ''}</span>`
     : `<span class="bandeau-element">${esc(f.titre)}</span>`).join('');
   document.getElementById('bandeau').innerHTML = titres + titres;
   // Taille visuelle homogène : les logos hauts sont agrandis, les logos très larges réduits
-  document.querySelectorAll('.bandeau-element img').forEach(img => {
+  const equilibrer = selecteur => document.querySelectorAll(selecteur).forEach(img => {
     const ajuster = () => { if (img.naturalWidth) img.style.setProperty('--k', Math.min(1.7, Math.max(0.75, Math.sqrt(3 / (img.naturalWidth / img.naturalHeight)))).toFixed(2)); };
     img.complete ? ajuster() : img.addEventListener('load', ajuster);
   });
+  equilibrer('.bandeau-element .logo-film');
 
   // Repère latéral
   const repere = document.getElementById('repere');
@@ -344,10 +348,13 @@ body.dans-films .compteur{opacity:1}
     <a class="carte" href="#film-${i + 1}" draggable="false" style="--c1:${hex(f.couleurs[0])};--c2:${hex(f.couleurs[1])}">
       <span class="carte-fond ${f.image ? '' : 'vide'}" ${f.image ? `style="background-image:url('${esc(f.image)}')"` : ''}></span>
       <span class="carte-num">${num(i)}</span>
-      <span class="carte-titre">${esc(f.titre)}</span>
-      <span class="carte-info">${esc(f.genre)} · ${esc(f.annee)}</span>
+      ${f.logo
+        ? `<span class="carte-titre carte-logo"><img src="${esc(f.logo)}" alt="${esc(f.titre)}" draggable="false"></span>`
+        : `<span class="carte-titre">${esc(f.titre)}</span>`}
+      <span class="carte-info">${esc(f.genre)}</span>
     </a>`).join('');
   const cartes = [...carrousel.children];
+  equilibrer('.carte-logo img');
   let carteCentre = 0;
   const courber = () => {
     const milieu = carrousel.scrollLeft + carrousel.clientWidth / 2;
