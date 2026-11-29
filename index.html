@@ -94,6 +94,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .statut{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;padding:6px 12px;border:1px solid var(--c2);color:var(--c2);border-radius:99px;box-shadow:0 0 12px color-mix(in srgb,var(--c2) 45%,transparent) inset}
 .film-titre{font-family:var(--police-titre);font-weight:400;font-size:clamp(52px,9vw,128px);line-height:1.2;text-transform:uppercase;text-wrap:balance;width:fit-content;max-width:100%;padding-bottom:.04em;background:linear-gradient(90deg,var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .film:nth-child(even) .film-titre{margin-left:auto}
+.film-titre.film-logo{background:none;line-height:0;padding:0;width:auto}
+.film-logo img{display:block;width:auto;height:auto;max-width:min(560px,100%);max-height:min(32vh,300px)}
+.film:nth-child(even) .film-logo img{margin-left:auto}
 .film .btn-plein{background:linear-gradient(var(--fond),var(--fond)) padding-box,linear-gradient(90deg,var(--c1),var(--c2)) border-box;border:2px solid transparent;color:var(--texte);box-shadow:0 0 22px color-mix(in srgb,var(--c1) 45%,transparent)}
 .film .btn-plein:hover{box-shadow:0 0 36px color-mix(in srgb,var(--c2) 70%,transparent)}
 .film .btn-contour:hover{border-color:var(--c2);color:var(--c2);box-shadow:0 0 18px color-mix(in srgb,var(--c2) 40%,transparent)}
@@ -184,15 +187,14 @@ body.dans-films .compteur{opacity:1}
   <a href="#" class="logo"><img src="logo.png" alt="Neon – The Last Frame" width="245" height="120"></a>
   <nav class="nav">
     <a href="#films">Films</a>
-    <a href="#contact">Contact</a>
   </nav>
 </header>
 
 <main>
   <section class="accueil">
-    <h1><span class="ligne"><span>Le cinéma</span></span><span class="ligne"><span>en néon</span></span></h1>
+    <h1><span class="ligne"><span>Our</span></span><span class="ligne"><span>selection</span></span></h1>
     <div class="accueil-bas">
-      <p>Huit films, huit univers. Faites défiler pour découvrir la sélection.</p>
+      <p>Eight films that challenge your perception.</p>
       <div class="defiler"><i></i>Défiler</div>
     </div>
   </section>
@@ -202,7 +204,6 @@ body.dans-films .compteur{opacity:1}
   <section id="films">
     <div class="films-intro">
       <h2>La sélection</h2>
-      <p>Textes et visuels provisoires : ils seront remplacés par tes films et tes images.</p>
     </div>
     <div id="liste-films"></div>
   </section>
@@ -238,19 +239,20 @@ body.dans-films .compteur{opacity:1}
 {
   /* =========================================================
      TES 8 FILMS : remplace les textes ici.
+     logo : image du titre du film, affichée à la place du titre en texte
      image : chemin de ton image, ex. "images/film1.jpg" (vide = visuel provisoire)
      video : identifiant YouTube de la bande-annonce, ex. "dQw4w9WgXcQ"
      couleurs : les deux couleurs du film (dégradé), en code hexadécimal
      ========================================================= */
   const films = [
-    { titre:"Nuit électrique",  annee:"2026", genre:"Thriller",        duree:"1h52", statut:"En salle",      resume:"Une nuit dans une ville qui ne s'éteint jamais.",               image:"", video:"", couleurs:["#1631E8","#F1E565"] },
-    { titre:"Les heures bleues",annee:"2026", genre:"Drame",           duree:"1h47", statut:"Prochainement", resume:"Deux inconnus, un dernier train, une rencontre qui change tout.", image:"", video:"", couleurs:["#F9ED50","#C191E8"] },
-    { titre:"Asphalte",         annee:"2025", genre:"Action",          duree:"2h05", statut:"Disponible",    resume:"Une course sans retour à travers le pays.",                      image:"", video:"", couleurs:["#A242ED","#B8F198"] },
-    { titre:"Lumière froide",   annee:"2026", genre:"Science-fiction", duree:"1h58", statut:"12 déc. 2026",  resume:"Le dernier signal d'une station perdue en orbite.",              image:"", video:"", couleurs:["#BBF5A0","#E980AE"] },
-    { titre:"Dernier signal",   annee:"2025", genre:"Mystère",         duree:"1h41", statut:"Disponible",    resume:"Une radio, une fréquence oubliée, une voix familière.",          image:"", video:"", couleurs:["#E58F5F","#60D0F3"] },
-    { titre:"Pluie rose",       annee:"2026", genre:"Romance",         duree:"1h36", statut:"En salle",      resume:"Un été, une ville côtière et un amour inattendu.",               image:"", video:"", couleurs:["#92D8D6","#E23331"] },
-    { titre:"Minuit zéro",      annee:"2026", genre:"Horreur",         duree:"1h33", statut:"Prochainement", resume:"Quand l'horloge s'arrête, la nuit commence vraiment.",           image:"", video:"", couleurs:["#70F1F6","#E38B98"] },
-    { titre:"Ombres néon",      annee:"2025", genre:"Polar",           duree:"1h55", statut:"Disponible",    resume:"Un détective, une enseigne qui clignote et un secret enfoui.",   image:"", video:"", couleurs:["#E18FC0","#69E345"] }
+    { titre:"Perfect Days", annee:"2026", genre:"Thriller",        duree:"1h52", statut:"En salle",      resume:"Une nuit dans une ville qui ne s'éteint jamais.",               logo:"images/logos/01-perfect-days.webp", image:"", video:"", couleurs:["#1631E8","#F1E565"] },
+    { titre:"Portrait of a Lady on Fire", annee:"2026", genre:"Drame",           duree:"1h47", statut:"Prochainement", resume:"Deux inconnus, un dernier train, une rencontre qui change tout.", logo:"images/logos/02-portrait-of-a-lady-on-fire.webp", image:"", video:"", couleurs:["#F9ED50","#C191E8"] },
+    { titre:"Anora", annee:"2025", genre:"Action",          duree:"2h05", statut:"Disponible",    resume:"Une course sans retour à travers le pays.",                      logo:"images/logos/03-anora.webp", image:"", video:"", couleurs:["#A242ED","#B8F198"] },
+    { titre:"Parasite", annee:"2026", genre:"Science-fiction", duree:"1h58", statut:"12 déc. 2026",  resume:"Le dernier signal d'une station perdue en orbite.",              logo:"images/logos/04-parasite.webp", image:"", video:"", couleurs:["#BBF5A0","#E980AE"] },
+    { titre:"Hope", annee:"2025", genre:"Mystère",         duree:"1h41", statut:"Disponible",    resume:"Une radio, une fréquence oubliée, une voix familière.",          logo:"images/logos/05-hope.webp", image:"", video:"", couleurs:["#E58F5F","#60D0F3"] },
+    { titre:"Anatomie d'une chute", annee:"2026", genre:"Romance",         duree:"1h36", statut:"En salle",      resume:"Un été, une ville côtière et un amour inattendu.",               logo:"images/logos/06-anatomie-d-une-chute.webp", image:"", video:"", couleurs:["#92D8D6","#E23331"] },
+    { titre:"Triangle of Sadness", annee:"2026", genre:"Horreur",         duree:"1h33", statut:"Prochainement", resume:"Quand l'horloge s'arrête, la nuit commence vraiment.",           logo:"images/logos/07-triangle-of-sadness.webp", image:"", video:"", couleurs:["#70F1F6","#E38B98"] },
+    { titre:"The Worst Person in the World", annee:"2025", genre:"Polar",           duree:"1h55", statut:"Disponible",    resume:"Un détective, une enseigne qui clignote et un secret enfoui.",   logo:"images/logos/08-the-worst-person-in-the-world.webp", image:"", video:"", couleurs:["#E18FC0","#69E345"] }
   ];
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -266,7 +268,9 @@ body.dans-films .compteur{opacity:1}
       </div>
       <div class="film-contenu">
         <div class="film-haut"><span class="film-num">${num(i)} / ${total}</span><span class="statut">${esc(f.statut)}</span></div>
-        <h3 class="film-titre">${esc(f.titre)}</h3>
+        ${f.logo
+          ? `<h3 class="film-titre film-logo"><img src="${esc(f.logo)}" alt="${esc(f.titre)}"></h3>`
+          : `<h3 class="film-titre">${esc(f.titre)}</h3>`}
         <p class="film-infos">${esc(f.annee)} · ${esc(f.genre)} · ${esc(f.duree)}</p>
         <p class="film-resume">${esc(f.resume)}</p>
         <div class="film-boutons">
