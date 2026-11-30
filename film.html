@@ -16,7 +16,7 @@
 /* ---------- En-tête du film ---------- */
 .fiche-hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:140px var(--marge) clamp(56px,9vh,110px);overflow:hidden}
 .fiche-visuel{position:absolute;inset:0;overflow:hidden}
-.fiche-image{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.25);will-change:transform}
+.fiche-image{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.1);will-change:transform}
 .fiche-image.vide{background:
   radial-gradient(55% 50% at 74% 34%,color-mix(in srgb,var(--c2) 60%,transparent),transparent 70%),
   radial-gradient(50% 45% at 24% 78%,color-mix(in srgb,var(--c1) 60%,transparent),transparent 70%),
@@ -147,7 +147,7 @@
     page.innerHTML = `
       <section class="fiche-hero">
         <div class="fiche-visuel">
-          <div class="fiche-image ${f.image ? '' : 'vide'}" data-num="${num(i)}" ${f.image ? `style="background-image:url('${esc(f.image)}')"` : ''}></div>
+          <div class="fiche-image ${f.image ? '' : 'vide'}" data-num="${num(i)}" ${fondFilm(f)}></div>
         </div>
         <div class="fiche-contenu">
           <span class="fiche-num">${num(i)} / ${String(FILMS.length).padStart(2, '0')}</span>
@@ -208,7 +208,7 @@
     // Effet de profondeur sur le visuel du haut
     const image = page.querySelector('.fiche-image');
     let attente = false;
-    const profondeur = () => { attente = false; image.style.transform = `translate3d(0, ${Math.min(scrollY, innerHeight) * 0.15}px, 0) scale(1.25)`; };
+    const profondeur = () => { attente = false; image.style.transform = `translate3d(0, ${Math.min(scrollY, innerHeight) * 0.08}px, 0) scale(1.1)`; };
     if (!calme) addEventListener('scroll', () => { if (!attente) { attente = true; requestAnimationFrame(profondeur); } }, { passive: true });
   }
 

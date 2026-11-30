@@ -39,7 +39,7 @@
 
 .film{position:relative;height:100svh;min-height:560px;overflow:hidden;display:flex;align-items:flex-end;padding:0 calc(var(--marge) + 80px) clamp(48px,8vh,96px) var(--marge)}
 .film-visuel{position:absolute;inset:0;overflow:hidden}
-.film-image{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.3);will-change:transform}
+.film-image{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.12);will-change:transform}
 .film-image.vide{background:
   radial-gradient(60% 55% at 72% 35%,color-mix(in srgb,var(--c2) 55%,transparent),transparent 70%),
   radial-gradient(55% 50% at 22% 75%,color-mix(in srgb,var(--c1) 55%,transparent),transparent 70%),
@@ -194,7 +194,7 @@ body.dans-films .compteur{opacity:1}
   document.getElementById('liste-films').innerHTML = films.map((f, i) => `
     <article class="film" id="film-${i + 1}" data-index="${i}" style="--c1:${hex(f.couleurs[0])};--c2:${hex(f.couleurs[1])}">
       <div class="film-visuel">
-        <div class="film-image ${f.image ? '' : 'vide'}" data-num="${num(i)}" ${f.image ? `style="background-image:url('${esc(f.image)}')"` : ''}></div>
+        <div class="film-image ${f.image ? '' : 'vide'}" data-num="${num(i)}" ${fondFilm(f)}></div>
       </div>
       <div class="film-contenu">
         <div class="film-haut"><span class="film-num">${num(i)} / ${total}</span></div>
@@ -255,7 +255,7 @@ body.dans-films .compteur{opacity:1}
     panneaux.forEach(p => {
       const r = p.getBoundingClientRect();
       if (r.bottom < 0 || r.top > h) return;
-      p.querySelector('.film-image').style.transform = `translate3d(0, ${(-r.top / h) * 12}%, 0) scale(1.3)`;
+      p.querySelector('.film-image').style.transform = `translate3d(0, ${(-r.top / h) * 5}%, 0) scale(1.12)`;
     });
   };
   addEventListener('scroll', () => { if (!enAttente) { enAttente = true; requestAnimationFrame(majDefilement); } }, { passive: true });
@@ -265,7 +265,7 @@ body.dans-films .compteur{opacity:1}
   const carrousel = document.getElementById('carrousel');
   carrousel.innerHTML = films.map((f, i) => `
     <a class="carte" href="#film-${i + 1}" draggable="false" style="--c1:${hex(f.couleurs[0])};--c2:${hex(f.couleurs[1])}">
-      <span class="carte-fond ${f.image ? '' : 'vide'}" ${f.image ? `style="background-image:url('${esc(f.image)}')"` : ''}></span>
+      <span class="carte-fond ${f.image ? '' : 'vide'}" ${fondFilm(f)}></span>
       <span class="carte-num">${num(i)}</span>
       ${f.logo
         ? `<span class="carte-titre carte-logo"><img src="${esc(f.logo)}" alt="${esc(f.titre)}" draggable="false"></span>`

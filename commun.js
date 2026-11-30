@@ -4,6 +4,7 @@ const hex = c => /^#[0-9a-f]{3,8}$/i.test(c) ? c : '#ffffff';
 const num = i => String(i + 1).padStart(2, '0');
 const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const pageFilm = f => `film.html?id=${encodeURIComponent(f.slug)}`;
+const fondFilm = f => f.image ? `style="background-image:url('${esc(f.image)}');background-position:${esc(f.cadrage || 'center')}"` : '';
 const couleursFilm = f => `--c1:${hex(f.couleurs[0])};--c2:${hex(f.couleurs[1])}`;
 
 // Taille visuelle homogène des logos : les logos hauts sont agrandis, les très larges réduits
