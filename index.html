@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -143,7 +143,7 @@ body.dans-films .compteur{opacity:1}
     <h1><span class="ligne"><span>Our</span></span><span class="ligne"><span>selection</span></span></h1>
     <div class="accueil-bas">
       <p>Eight films that challenge your perception.</p>
-      <div class="defiler"><i></i>Défiler</div>
+      <div class="defiler"><i></i>Scroll</div>
     </div>
   </section>
 
@@ -151,7 +151,7 @@ body.dans-films .compteur{opacity:1}
 
   <section id="films">
     <div class="films-intro">
-      <h2>La sélection</h2>
+      <h2>The selection</h2>
     </div>
     <div id="liste-films"></div>
   </section>
@@ -159,26 +159,26 @@ body.dans-films .compteur{opacity:1}
 
 <section class="choix" id="choix">
   <h2 class="choix-titre">Make your choice</h2>
-  <div class="carrousel" id="carrousel" tabindex="0" aria-label="Choisir un film"></div>
+  <div class="carrousel" id="carrousel" tabindex="0" aria-label="Choose a film"></div>
   <div class="choix-nav">
-    <button class="fleche" id="prec" aria-label="Film précédent">←</button>
-    <button class="fleche" id="suiv" aria-label="Film suivant">→</button>
+    <button class="fleche" id="prec" aria-label="Previous film">←</button>
+    <button class="fleche" id="suiv" aria-label="Next film">→</button>
   </div>
 </section>
 </main>
 
 <footer class="pied" id="contact">
   <span>© <span id="annee"></span> Site Neon</span>
-  <nav><a href="#films">Films</a><a href="#">Mentions légales</a><a href="#">Contact</a></nav>
+  <nav><a href="#films">Films</a><a href="#">Legal notice</a><a href="#">Contact</a></nav>
 </footer>
 
-<nav class="repere" id="repere" aria-label="Aller à un film"></nav>
+<nav class="repere" id="repere" aria-label="Go to a film"></nav>
 <div class="compteur" aria-hidden="true"><b id="compteur">01</b> / 08</div>
 
 <div class="modale" id="modale" hidden>
   <div class="modale-fond" data-fermer></div>
-  <div class="modale-boite" role="dialog" aria-modal="true" aria-label="Bande-annonce">
-    <button class="modale-fermer" data-fermer aria-label="Fermer">×</button>
+  <div class="modale-boite" role="dialog" aria-modal="true" aria-label="Trailer">
+    <button class="modale-fermer" data-fermer aria-label="Close">×</button>
     <div id="modale-video"></div>
   </div>
 </div>
@@ -204,8 +204,8 @@ body.dans-films .compteur{opacity:1}
         <p class="film-infos">${esc(f.genre)} · ${esc(f.duree)}</p>
         <p class="film-resume">${esc(f.resume)}</p>
         <div class="film-boutons">
-          <button class="btn btn-plein" data-video="${esc(f.video)}">▶ Bande-annonce</button>
-          <a class="btn btn-contour" href="${pageFilm(f)}">En savoir plus</a>
+          <button class="btn btn-plein" data-video="${esc(f.video)}">▶ Trailer</button>
+          <a class="btn btn-contour" href="${pageFilm(f)}">Learn more</a>
         </div>
       </div>
     </article>`).join('');

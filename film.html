@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -108,13 +108,13 @@
 
 <footer class="pied" id="contact">
   <span>© <span id="annee"></span> Site Neon</span>
-  <nav><a href="index.html#films">Films</a><a href="#">Mentions légales</a><a href="#">Contact</a></nav>
+  <nav><a href="index.html#films">Films</a><a href="#">Legal notice</a><a href="#">Contact</a></nav>
 </footer>
 
 <div class="modale" id="modale" hidden>
   <div class="modale-fond" data-fermer></div>
-  <div class="modale-boite" role="dialog" aria-modal="true" aria-label="Bande-annonce">
-    <button class="modale-fermer" data-fermer aria-label="Fermer">×</button>
+  <div class="modale-boite" role="dialog" aria-modal="true" aria-label="Trailer">
+    <button class="modale-fermer" data-fermer aria-label="Close">×</button>
     <div id="modale-video"></div>
   </div>
 </div>
@@ -128,7 +128,7 @@
   const i = FILMS.findIndex(f => f.slug === id);
 
   if (i < 0) {
-    page.innerHTML = `<section class="introuvable"><div><h1>Ce film est introuvable</h1><a class="btn btn-contour" href="index.html#films">Voir la sélection</a></div></section>`;
+    page.innerHTML = `<section class="introuvable"><div><h1>This film could not be found</h1><a class="btn btn-contour" href="index.html#films">See the selection</a></div></section>`;
   } else {
     const f = FILMS[i];
     const prec = FILMS[(i - 1 + FILMS.length) % FILMS.length];
@@ -139,7 +139,7 @@
 
     const voisin = (v, sens) => `
       <a class="voisin" href="${pageFilm(v)}" style="${couleursFilm(v)}">
-        <small>${sens === 'prec' ? 'Film précédent' : 'Film suivant'}</small>
+        <small>${sens === 'prec' ? 'Previous film' : 'Next film'}</small>
         ${v.logo ? `<img class="logo-voisin" src="${esc(v.logo)}" alt="${esc(v.titre)}">` : `<span>${esc(v.titre)}</span>`}
         <b aria-hidden="true">${sens === 'prec' ? '←' : '→'}</b>
       </a>`;
@@ -155,8 +155,8 @@
           <p class="fiche-meta">${esc(f.genre)} · ${esc(f.duree)} · ${esc(f.annee)}</p>
           <p class="fiche-resume">${esc(f.resume)}</p>
           <div class="fiche-boutons">
-            <button class="btn btn-plein" data-video="${esc(f.video)}">▶ Bande-annonce</button>
-            <a class="btn btn-contour" href="index.html#film-${i + 1}">← Tous les films</a>
+            <button class="btn btn-plein" data-video="${esc(f.video)}">▶ Trailer</button>
+            <a class="btn btn-contour" href="index.html#film-${i + 1}">← All films</a>
           </div>
         </div>
       </section>
@@ -164,10 +164,10 @@
       <section class="fiche-tech">
         <div class="ligne-degrade"></div>
         <dl>
-          <div><dt>Réalisation</dt><dd>${esc(f.realisation)}</dd></div>
-          <div><dt>Année</dt><dd>${esc(f.annee)}</dd></div>
-          <div><dt>Durée</dt><dd>${esc(f.duree)}</dd></div>
-          <div><dt>Pays</dt><dd>${esc(f.pays)}</dd></div>
+          <div><dt>Director</dt><dd>${esc(f.realisation)}</dd></div>
+          <div><dt>Year</dt><dd>${esc(f.annee)}</dd></div>
+          <div><dt>Runtime</dt><dd>${esc(f.duree)}</dd></div>
+          <div><dt>Country</dt><dd>${esc(f.pays)}</dd></div>
         </dl>
         <div class="ligne-degrade"></div>
       </section>
@@ -179,7 +179,7 @@
 
       ${f.casting && f.casting.length ? `
       <section class="bloc revele">
-        <h2>Distribution</h2>
+        <h2>Cast</h2>
         <div>
           <ul class="casting">${f.casting.map(n => `<li>${esc(n)}</li>`).join('')}</ul>
         </div>
@@ -188,14 +188,14 @@
       ${f.recompense ? `
       <section class="prix revele">
         ${f.anneau ? `<img src="${esc(f.anneau)}" alt="">` : ''}
-        <span>Récompense</span>
+        <span>Award</span>
         <p>${esc(f.recompense)}</p>
       </section>` : ''}
 
       ${f.galerie && f.galerie.length ? `
-      <section class="galerie revele">${f.galerie.map(src => `<img src="${esc(src)}" alt="Image du film ${esc(f.titre)}" loading="lazy">`).join('')}</section>` : ''}
+      <section class="galerie revele">${f.galerie.map(src => `<img src="${esc(src)}" alt="Still from ${esc(f.titre)}" loading="lazy">`).join('')}</section>` : ''}
 
-      <nav class="voisins" aria-label="Autres films">${voisin(prec, 'prec')}${voisin(suiv, 'suiv')}</nav>`;
+      <nav class="voisins" aria-label="Other films">${voisin(prec, 'prec')}${voisin(suiv, 'suiv')}</nav>`;
 
     equilibrer('.fiche-logo img, .logo-voisin');
 

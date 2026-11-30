@@ -24,8 +24,8 @@ const initCommun = () => {
   const video = document.getElementById('modale-video');
   const ouvrir = id => {
     video.innerHTML = id
-      ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="Bande-annonce"></iframe>`
-      : `<p>La bande-annonce de ce film n'a pas encore été ajoutée.</p>`;
+      ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="Trailer"></iframe>`
+      : `<p>The trailer for this film hasn't been added yet.</p>`;
     modale.hidden = false;
   };
   const fermer = () => { modale.hidden = true; video.innerHTML = ''; };
