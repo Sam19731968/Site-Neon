@@ -8,7 +8,7 @@
    image      : grande image du film, ex. "images/films/anora.webp" (vide = dégradé de couleurs)
    cadrage    : partie de l'image à garder visible quand elle est recadrée, ex. "center", "center 30%", "60% 42%"
    galerie    : liste d'images pour la page du film, ex. ["images/films/anora-1.jpg", ...]
-   video      : identifiant YouTube de la bande-annonce (la partie après v= dans l'adresse)
+   video      : bande-annonce : fichier vidéo du site (ex. "videos/anora.mp4") ou identifiant YouTube (la partie après v= dans l'adresse)
    couleurs   : les deux couleurs du film (dégradé), en code hexadécimal
    ========================================================= */
 const FILMS = [
@@ -26,7 +26,7 @@ const FILMS = [
     synopsis: "Hirayama cleans public toilets in Tokyo. Between his cassette tapes, his paperbacks and the photos of trees he takes every day, he lives a simple, carefully ordered life. A few unexpected encounters slowly shed light on his past.",
     logo: "images/logos/01-perfect-days.webp",
     anneau: "images/anneaux/anneau-01.webp",
-    image: "images/films/perfect-days.webp", cadrage: "center 15%", galerie: [], video: "",
+    image: "images/films/perfect-days.webp", cadrage: "center 15%", galerie: [], video: "videos/perfect-days.mp4",
     couleurs: ["#1631E8", "#F1E565"]
   },
   {
@@ -43,7 +43,7 @@ const FILMS = [
     synopsis: "Brittany, 1770. Marianne is commissioned to paint the wedding portrait of Héloïse, who refuses to pose. Passing herself off as a companion, she watches her by day to paint her by night. An intense bond grows between the two women, while their time together runs out.",
     logo: "images/logos/02-portrait-of-a-lady-on-fire.webp",
     anneau: "images/anneaux/anneau-02.webp",
-    image: "images/films/portrait-of-a-lady-on-fire.webp", cadrage: "center 20%", galerie: [], video: "",
+    image: "images/films/portrait-of-a-lady-on-fire.webp", cadrage: "center 20%", galerie: [], video: "videos/portrait-of-a-lady-on-fire.mp4",
     couleurs: ["#F9ED50", "#C191E8"]
   },
   {
@@ -60,7 +60,7 @@ const FILMS = [
     synopsis: "Ani, a dancer in Brooklyn, meets Vanya, the carefree son of a Russian oligarch. After a week of partying, they get married in Las Vegas. But when the news reaches Russia, his family sends its men to have the marriage annulled.",
     logo: "images/logos/03-anora.webp",
     anneau: "images/anneaux/anneau-03.webp",
-    image: "images/films/anora.webp", cadrage: "center", galerie: [], video: "",
+    image: "images/films/anora.webp", cadrage: "center", galerie: [], video: "videos/anora.mp4",
     couleurs: ["#A242ED", "#B8F198"]
   },
   {
@@ -77,7 +77,7 @@ const FILMS = [
     synopsis: "The Kims live crammed into a semi-basement in Seoul. When the son lands a job as a private tutor for the Parks, a wealthy family, he hatches a plan to get his whole family hired. Until the day a secret buried in the house turns everything upside down.",
     logo: "images/logos/04-parasite.webp",
     anneau: "images/anneaux/anneau-04.webp",
-    image: "images/films/parasite.webp", cadrage: "65% 28%", galerie: [], video: "",
+    image: "images/films/parasite.webp", cadrage: "65% 28%", galerie: [], video: "videos/parasite.mp4",
     couleurs: ["#BBF5A0", "#E980AE"]
   },
   {
@@ -94,7 +94,7 @@ const FILMS = [
     synopsis: "Near the demilitarized zone, the small town of Hope discovers mutilated cattle carcasses. The police chief and a young officer try to understand what is lurking in the hills, before the threat descends on the townspeople.",
     logo: "images/logos/05-hope.webp",
     anneau: "images/anneaux/anneau-05.webp",
-    image: "images/films/hope.webp", cadrage: "center", galerie: [], video: "",
+    image: "images/films/hope.webp", cadrage: "center", galerie: [], video: "videos/hope.mp4",
     couleurs: ["#E58F5F", "#60D0F3"]
   },
   {
@@ -111,7 +111,7 @@ const FILMS = [
     synopsis: "Samuel is found dead outside the isolated chalet where he lived with his wife Sandra and their visually impaired son, Daniel. Accident, suicide or murder? As the trial unfolds, the couple's whole private life is dissected, and Daniel finds himself at the heart of the dilemma.",
     logo: "images/logos/06-anatomie-d-une-chute.webp",
     anneau: "images/anneaux/anneau-06.webp",
-    image: "images/films/anatomie-d-une-chute.webp", cadrage: "center", galerie: [], video: "",
+    image: "images/films/anatomie-d-une-chute.webp", cadrage: "center", galerie: [], video: "videos/anatomie-d-une-chute.mp4",
     couleurs: ["#92D8D6", "#E23331"]
   },
   {
@@ -128,7 +128,7 @@ const FILMS = [
     synopsis: "Carl and Yaya, a model and influencer couple, are invited on a luxury cruise alongside wealthy passengers. A storm and an unpredictable captain turn the voyage into chaos, until the castaways wash up on an island where the hierarchy is turned upside down.",
     logo: "images/logos/07-triangle-of-sadness.webp",
     anneau: "images/anneaux/anneau-07.webp",
-    image: "images/films/triangle-of-sadness.webp", cadrage: "center", galerie: [], video: "",
+    image: "images/films/triangle-of-sadness.webp", cadrage: "center", galerie: [], video: "videos/triangle-of-sadness.mp4",
     couleurs: ["#70F1F6", "#E38B98"]
   },
   {
@@ -145,7 +145,7 @@ const FILMS = [
     synopsis: "Julie keeps switching studies, plans and desires without ever settling. Between Aksel, an older comic book artist who wants to start a family, and Eivind, whom she meets at a party, she tries to figure out who she is. A story told in twelve chapters, a prologue and an epilogue.",
     logo: "images/logos/08-the-worst-person-in-the-world.webp",
     anneau: "images/anneaux/anneau-08.webp",
-    image: "images/films/the-worst-person-in-the-world.webp", cadrage: "center", galerie: [], video: "",
+    image: "images/films/the-worst-person-in-the-world.webp", cadrage: "center", galerie: [], video: "videos/the-worst-person-in-the-world.mp4",
     couleurs: ["#E18FC0", "#69E345"]
   }
 ];

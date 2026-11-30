@@ -23,7 +23,9 @@ const initCommun = () => {
   const modale = document.getElementById('modale');
   const video = document.getElementById('modale-video');
   const ouvrir = id => {
-    video.innerHTML = id
+    video.innerHTML = /\.(mp4|webm|mov)$/i.test(id || '')
+      ? `<video src="${esc(id)}" controls autoplay playsinline></video>`
+      : id
       ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="Trailer"></iframe>`
       : `<p>The trailer for this film hasn't been added yet.</p>`;
     modale.hidden = false;
