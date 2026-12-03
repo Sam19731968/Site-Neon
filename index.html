@@ -17,7 +17,11 @@
 .son{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border:1px solid #ffffff55;border-radius:99px;font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:.12em;background:#0000004d;backdrop-filter:blur(6px);transition:border-color .3s,box-shadow .3s}
 .son:hover{border-color:var(--texte);box-shadow:0 0 18px #ffffff30}
 .son svg{width:18px;height:18px}
-.accueil-actions{display:flex;align-items:center;gap:22px}
+.accueil-actions{display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap}
+.son-plein{border-color:var(--accent);box-shadow:0 0 16px color-mix(in srgb,var(--accent) 35%,transparent)}
+.accueil-video:fullscreen{object-fit:contain}
+.accueil-video:-webkit-full-screen{object-fit:contain}
+@media (max-width:600px){.accueil-actions .defiler{display:none}.accueil-actions{width:100%}.accueil-actions .son{flex:1 1 0;justify-content:center;padding:0 12px}}
 .accueil h1{font-family:var(--police-titre);font-weight:400;font-size:clamp(56px,12vw,200px);line-height:.86;text-transform:uppercase}
 .ligne{display:block;overflow:hidden;padding-top:.1em}
 .ligne span{display:block;transform:translateY(105%);animation:monte 1.1s cubic-bezier(.2,.8,.2,1) forwards}
@@ -153,6 +157,10 @@ body.dans-films .compteur{opacity:1}
         <button class="son" id="son" aria-pressed="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="onde" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" style="display:none"/><path class="muet" d="m16 9 5 6m0-6-5 6"/></svg>
           <span>Sound off</span>
+        </button>
+        <button class="son son-plein" id="plein-ecran">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
+          <span>Full screen</span>
         </button>
         <div class="defiler"><i></i>Scroll</div>
       </div>
@@ -360,6 +368,41 @@ body.dans-films .compteur{opacity:1}
   }, { threshold: 0.1 });
   obsTeaser.observe(teaser);
   majSon();
+
+  // Regarder le teaser en plein écran, avec le son, depuis le début (adapté au téléphone)
+  const pleinEcran = document.getElementById('plein-ecran');
+  const enPleinEcran = () => document.fullscreenElement || document.webkitFullscreenElement;
+  const sortiePleinEcran = () => {
+    teaser.controls = false;
+    teaser.muted = true;
+    teaser.play().catch(() => {});
+    majSon();
+    try { screen.orientation && screen.orientation.unlock && screen.orientation.unlock(); } catch (e) {}
+  };
+  pleinEcran.addEventListener('click', async () => {
+    teaser.currentTime = 0;
+    teaser.muted = false;
+    teaser.controls = true;
+    majSon();
+    teaser.play().catch(() => {});
+    try {
+      if (teaser.requestFullscreen) {
+        await teaser.requestFullscreen();
+        // Sur Android : bascule en paysage si possible
+        if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {});
+      } else if (teaser.webkitRequestFullscreen) {
+        teaser.webkitRequestFullscreen();
+      } else if (teaser.webkitEnterFullscreen) {
+        // iPhone : lecteur vidéo natif, qui pivote avec le téléphone
+        teaser.webkitEnterFullscreen();
+      }
+    } catch (e) {
+      if (teaser.webkitEnterFullscreen) teaser.webkitEnterFullscreen();
+    }
+  });
+  document.addEventListener('fullscreenchange', () => { if (!enPleinEcran()) sortiePleinEcran(); });
+  document.addEventListener('webkitfullscreenchange', () => { if (!enPleinEcran()) sortiePleinEcran(); });
+  teaser.addEventListener('webkitendfullscreen', sortiePleinEcran);
 
   initCommun();
 }
