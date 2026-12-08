@@ -95,14 +95,15 @@ body.dans-films .compteur{opacity:1}
 /* ---------- Bouton « Hold to vote » des films ---------- */
 .vote{position:absolute;left:0;top:0;z-index:6;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;isolation:isolate;
   min-height:36px;padding:0 16px;border-radius:7px;background:#fff;color:#000;font:700 13.5px/1 var(--police-texte);letter-spacing:-.01em;white-space:nowrap;
-  transform:translate(var(--x,0px),var(--y,0px)) translate(-50%,-50%) scale(var(--s,1));transition:transform .16s cubic-bezier(.2,.8,.2,1),opacity .25s,box-shadow .3s;
+  transform:translate(var(--x,0px),var(--y,0px)) translate(-50%,-50%) scale(var(--s,1));transition:transform .16s cubic-bezier(.2,.8,.2,1),opacity .25s,box-shadow .45s,width .35s cubic-bezier(.2,.8,.2,1);
   opacity:0;pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;cursor:none;box-shadow:0 8px 24px #0006}
 .vote.visible{opacity:1;pointer-events:auto}
 .vote:focus-visible{opacity:1;pointer-events:auto}
 .vote.appui{--s:.96}
 .vote-remplissage{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,color-mix(in srgb,var(--c1) 62%,#fff),color-mix(in srgb,var(--c2) 62%,#fff));transform:scaleX(0);transform-origin:left}
-.vote-texte{position:relative}
-.vote.verrouille{cursor:pointer;transition:opacity .25s,box-shadow .3s;box-shadow:0 0 0 2px color-mix(in srgb,var(--c1) 70%,transparent),0 0 28px color-mix(in srgb,var(--c1) 55%,transparent)}
+.vote-texte{position:relative;transition:opacity .2s ease,filter .2s ease}
+.vote-texte.cache{opacity:0;filter:blur(3px)}
+.vote.verrouille{cursor:pointer;transition:opacity .25s,box-shadow .45s,width .35s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 0 2px color-mix(in srgb,var(--c1) 70%,transparent),0 0 28px color-mix(in srgb,var(--c1) 55%,transparent)}
 .film.curseur-vote{cursor:none}
 .film.curseur-vote .film-boutons,.film.curseur-vote .film-boutons *{cursor:pointer}
 @media (hover:none){.vote{cursor:default}}
@@ -438,13 +439,32 @@ body.dans-films .compteur{opacity:1}
     const remplissage = b.querySelector('.vote-remplissage');
     let x = 0, y = 0, progression = 0, maintenu = false, boucle = null, precedent = 0;
     const verrouille = () => !!vote && vote.slug === f.slug;
+    // Fondu entre « Hold to vote » et « Hold to change » (le texte s'efface, la largeur s'ajuste, le nouveau texte apparaît)
+    let minuterieTexte = null;
+    const changerTexte = nouveau => {
+      if (texte.textContent === nouveau && !minuterieTexte) return;
+      if (calme || !b.classList.contains('visible')) { clearTimeout(minuterieTexte); minuterieTexte = null; texte.textContent = nouveau; texte.classList.remove('cache'); b.style.width = ''; return; }
+      clearTimeout(minuterieTexte);
+      const largeurAvant = b.offsetWidth;
+      texte.classList.add('cache');
+      minuterieTexte = setTimeout(() => {
+        texte.textContent = nouveau;
+        b.style.width = '';
+        const largeurApres = b.offsetWidth;
+        b.style.width = largeurAvant + 'px';
+        b.offsetWidth;
+        b.style.width = largeurApres + 'px';
+        texte.classList.remove('cache');
+        minuterieTexte = setTimeout(() => { b.style.width = ''; minuterieTexte = null; }, 380);
+      }, 200);
+    };
     const placer = (nx, ny) => { x = nx; y = ny; b.style.setProperty('--x', x + 'px'); b.style.setProperty('--y', y + 'px'); };
     const placerDefaut = () => placer(p.clientWidth * 0.5, p.clientHeight * 0.24);
 
     const maj = () => {
       const v = verrouille();
       b.classList.toggle('verrouille', v);
-      texte.textContent = v ? 'Hold to change' : 'Hold to vote';
+      changerTexte(v ? 'Hold to change' : 'Hold to vote');
       b.setAttribute('aria-label', (v ? 'Hold to change your vote for ' : 'Hold to vote for ') + f.titre);
       if (v) { placer(p.clientWidth * vote.x / 100, p.clientHeight * vote.y / 100); b.classList.add('visible'); p.classList.remove('curseur-vote'); }
       else if (tactile) { placerDefaut(); b.classList.add('visible'); }
