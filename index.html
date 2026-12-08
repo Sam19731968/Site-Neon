@@ -12,7 +12,8 @@
 /* Styles propres à la page d'accueil (couleurs : voir commun.css) */
 /* ---------- Accueil ---------- */
 .accueil{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px var(--marge) 44px;position:relative;overflow:hidden;isolation:isolate}
-.accueil-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;background:#000}
+.accueil-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center top;z-index:-2;background:#000}
+@media (max-aspect-ratio:1/1){.accueil-video{object-position:center 30%}}
 .accueil-voile{position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,var(--fond) 1%,#000000a6 32%,#00000040 65%,#0000008c 100%)}
 .son{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border:1px solid #ffffff55;border-radius:99px;font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:.12em;background:#0000004d;backdrop-filter:blur(6px);transition:border-color .3s,box-shadow .3s}
 .son:hover{border-color:var(--texte);box-shadow:0 0 18px #ffffff30}
