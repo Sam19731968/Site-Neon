@@ -8,6 +8,7 @@
   --texte:       #f4f1ea;   /* texte principal */
   --texte-doux:  #a9a6a0;   /* texte secondaire */
   --accent:      #ff2e88;   /* couleur néon principale (provisoire) */
+  --rouge-logo:  #D20C1E;   /* rouge du logo (titre « Selection », bouton plein écran, ligne « Scroll ») */
   --accent-2:    #22e4ff;   /* couleur néon secondaire (provisoire) */
   --police-titre: 'Anton', Impact, 'Arial Narrow', sans-serif;
   --police-texte: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
