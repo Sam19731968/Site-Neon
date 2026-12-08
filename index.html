@@ -93,26 +93,27 @@ body.dans-films .compteur{opacity:1}
 .compteur b{color:var(--c2,var(--accent));font-weight:400}
 
 /* ---------- Bouton « Hold to vote » des films ---------- */
+/* Fond transparent : le bouton floute l'image qui se trouve derrière lui (effet verre dépoli) */
 .vote{position:absolute;left:0;top:0;z-index:6;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;isolation:isolate;
-  width:88px;height:88px;padding:0 12px;border-radius:50%;background:#fff;color:#000;font:700 13.5px/1.12 var(--police-texte);letter-spacing:-.01em;text-align:center;white-space:normal;
-  transform:translate(var(--x,0px),var(--y,0px)) translate(-50%,-50%) scale(var(--s,1));transition:transform .16s cubic-bezier(.2,.8,.2,1),opacity .25s,box-shadow .45s,width .35s cubic-bezier(.2,.8,.2,1);
-  opacity:0;pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;cursor:none;box-shadow:0 8px 24px #0006}
+  width:88px;height:88px;padding:0 12px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font:700 13.5px/1.12 var(--police-texte);letter-spacing:-.01em;text-align:center;white-space:normal;
+  -webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);
+  transform:translate(var(--x,0px),var(--y,0px)) translate(-50%,-50%) scale(var(--s,1));transition:transform .16s cubic-bezier(.2,.8,.2,1),opacity .25s,box-shadow .45s,background .45s;
+  opacity:0;pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;cursor:none;box-shadow:0 8px 24px rgba(0,0,0,.25),inset 0 0 0 1px rgba(255,255,255,.18)}
 .vote.visible{opacity:1}
 .vote.visible.verrouille,.vote.visible.fixe{pointer-events:auto}
 .vote:focus-visible{opacity:1;pointer-events:auto}
 .vote.appui{--s:.96}
-.vote-remplissage{position:absolute;top:-10px;bottom:-10px;left:-14px;z-index:-1;width:calc((100% + 28px) * var(--p,0));background:linear-gradient(90deg,color-mix(in srgb,var(--c1) 62%,#fff),color-mix(in srgb,var(--c2) 62%,#fff));filter:blur(7px);border-radius:0 40% 40% 0}
-.vote-texte{position:relative;transition:opacity .2s ease,filter .2s ease}
+/* Barre de chargement floue aux couleurs du film */
+.vote-remplissage{position:absolute;top:-10px;bottom:-10px;left:-14px;z-index:-1;width:calc((100% + 28px) * var(--p,0));background:linear-gradient(90deg,color-mix(in srgb,var(--c1) 75%,transparent),color-mix(in srgb,var(--c2) 75%,transparent));filter:blur(7px);border-radius:0 40% 40% 0}
+.vote-texte{position:relative;text-shadow:0 1px 8px rgba(0,0,0,.6);transition:opacity .2s ease,filter .2s ease}
 .vote-texte.cache{opacity:0;filter:blur(3px)}
-.vote.verrouille{cursor:pointer;transition:opacity .25s,box-shadow .45s,width .35s cubic-bezier(.2,.8,.2,1);box-shadow:0 1px 0 rgba(255,255,255,.25),0 0 28px color-mix(in srgb,var(--c1) 45%,transparent)}
-/* Bouton verrouillé : fond aux couleurs de chargement du film (fondu), et la barre de déverrouillage se charge en blanc */
-.vote::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,color-mix(in srgb,var(--c1) 62%,#fff),color-mix(in srgb,var(--c2) 62%,#fff));opacity:0;transition:opacity .45s ease}
-.vote.verrouille::before{opacity:1}
-/* Ombre intérieure : le bouton verrouillé paraît enfoncé, incrusté dans l'image */
+/* Verrouillé : reste transparent (verre dépoli), avec une ombre intérieure pour paraître incrusté dans l'image */
+.vote.verrouille{cursor:pointer;background:rgba(255,255,255,.06);box-shadow:0 1px 0 rgba(255,255,255,.22)}
 .vote::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .45s ease;
-  box-shadow:inset 0 6px 12px rgba(0,0,0,.45),inset 0 2px 3px rgba(0,0,0,.35),inset 0 -3px 6px rgba(255,255,255,.45)}
+  box-shadow:inset 0 6px 12px rgba(0,0,0,.45),inset 0 2px 3px rgba(0,0,0,.35),inset 0 -3px 6px rgba(255,255,255,.35)}
 .vote.verrouille::after{opacity:1}
-.vote.verrouille .vote-remplissage{background:#fff}
+/* Déverrouillage : la barre se charge en blanc translucide */
+.vote.verrouille .vote-remplissage{background:rgba(255,255,255,.35)}
 .film.curseur-vote{cursor:none}
 .film.curseur-vote .film-boutons,.film.curseur-vote .film-boutons *{cursor:pointer}
 @media (hover:none){.vote{cursor:default}}
