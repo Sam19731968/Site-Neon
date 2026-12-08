@@ -97,7 +97,8 @@ body.dans-films .compteur{opacity:1}
   width:88px;height:88px;padding:0 12px;border-radius:50%;background:#fff;color:#000;font:700 13.5px/1.12 var(--police-texte);letter-spacing:-.01em;text-align:center;white-space:normal;
   transform:translate(var(--x,0px),var(--y,0px)) translate(-50%,-50%) scale(var(--s,1));transition:transform .16s cubic-bezier(.2,.8,.2,1),opacity .25s,box-shadow .45s,width .35s cubic-bezier(.2,.8,.2,1);
   opacity:0;pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;cursor:none;box-shadow:0 8px 24px #0006}
-.vote.visible{opacity:1;pointer-events:auto}
+.vote.visible{opacity:1}
+.vote.visible.verrouille,.vote.visible.fixe{pointer-events:auto}
 .vote:focus-visible{opacity:1;pointer-events:auto}
 .vote.appui{--s:.96}
 .vote-remplissage{position:absolute;top:-10px;bottom:-10px;left:-14px;z-index:-1;width:calc((100% + 28px) * var(--p,0));background:linear-gradient(90deg,color-mix(in srgb,var(--c1) 62%,#fff),color-mix(in srgb,var(--c2) 62%,#fff));filter:blur(7px);border-radius:0 40% 40% 0}
@@ -471,7 +472,7 @@ body.dans-films .compteur{opacity:1}
       changerTexte(v ? 'Hold to change' : 'Hold to vote');
       b.setAttribute('aria-label', (v ? 'Hold to change your vote for ' : 'Hold to vote for ') + f.titre);
       if (v) { placer(p.clientWidth * vote.x / 100, p.clientHeight * vote.y / 100); b.classList.add('visible'); p.classList.remove('curseur-vote'); }
-      else if (tactile) { placerDefaut(); b.classList.add('visible'); }
+      else if (tactile) { placerDefaut(); b.classList.add('visible', 'fixe'); }
       else if (!maintenu) { b.classList.remove('visible'); p.classList.remove('curseur-vote'); }
     };
     majVotes.push(maj);
@@ -511,14 +512,24 @@ body.dans-films .compteur{opacity:1}
     b.addEventListener('focus', () => { if (!verrouille() && !b.classList.contains('visible')) placerDefaut(); });
 
     if (!tactile) {
+      // Le bouton qui suit la souris laisse passer la souris : on sait ainsi ce qu'il y a dessous.
+      // Il n'apparaît que sur l'image de fond, pas sur le logo, les textes ni les boutons Trailer / Learn more.
+      const surFond = cible => !cible.closest('.film-contenu');
       p.addEventListener('pointermove', e => {
         if (e.pointerType !== 'mouse' || verrouille()) return;
-        const surBouton = e.target.closest('.film-boutons');
-        b.classList.toggle('visible', !surBouton || maintenu);
-        p.classList.toggle('curseur-vote', !surBouton);
-        if (surBouton && !maintenu) return;
+        const fond = surFond(e.target);
+        b.classList.toggle('visible', fond || maintenu);
+        p.classList.toggle('curseur-vote', fond);
+        if (!fond && !maintenu) return;
         const r = p.getBoundingClientRect();
         placer(e.clientX - r.left, e.clientY - r.top);
+      });
+      p.addEventListener('pointerdown', e => {
+        if (e.pointerType !== 'mouse' || e.button !== 0 || verrouille() || !surFond(e.target)) return;
+        e.preventDefault();
+        appuyer();
+        const fin = () => { relacher(); removeEventListener('pointerup', fin); removeEventListener('pointercancel', fin); removeEventListener('blur', fin); };
+        addEventListener('pointerup', fin); addEventListener('pointercancel', fin); addEventListener('blur', fin);
       });
       p.addEventListener('pointerleave', () => { if (!verrouille() && !maintenu) { b.classList.remove('visible'); p.classList.remove('curseur-vote'); } });
     }
