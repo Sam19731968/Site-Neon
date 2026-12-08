@@ -104,7 +104,7 @@ body.dans-films .compteur{opacity:1}
 .vote-remplissage{position:absolute;top:-10px;bottom:-10px;left:-14px;z-index:-1;width:calc((100% + 28px) * var(--p,0));background:linear-gradient(90deg,color-mix(in srgb,var(--c1) 62%,#fff),color-mix(in srgb,var(--c2) 62%,#fff));filter:blur(7px);border-radius:0 40% 40% 0}
 .vote-texte{position:relative;transition:opacity .2s ease,filter .2s ease}
 .vote-texte.cache{opacity:0;filter:blur(3px)}
-.vote.verrouille{cursor:pointer;transition:opacity .25s,box-shadow .45s,width .35s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 0 2px color-mix(in srgb,var(--c1) 70%,transparent),0 0 28px color-mix(in srgb,var(--c1) 55%,transparent)}
+.vote.verrouille{cursor:pointer;transition:opacity .25s,box-shadow .45s,width .35s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 28px color-mix(in srgb,var(--c1) 55%,transparent)}
 /* Bouton verrouillé : fond aux couleurs de chargement du film (fondu), et la barre de déverrouillage se charge en blanc */
 .vote::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,color-mix(in srgb,var(--c1) 62%,#fff),color-mix(in srgb,var(--c2) 62%,#fff));opacity:0;transition:opacity .45s ease}
 .vote.verrouille::before{opacity:1}
