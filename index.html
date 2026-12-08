@@ -94,14 +94,14 @@ body.dans-films .compteur{opacity:1}
 
 /* ---------- Bouton « Hold to vote » des films ---------- */
 .vote{position:absolute;left:0;top:0;z-index:6;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;isolation:isolate;
-  min-height:56px;padding:0 30px;border-radius:16px;background:#000;color:#fff;font:700 clamp(17px,1.6vw,22px)/1 var(--police-texte);letter-spacing:-.01em;white-space:nowrap;
+  min-height:44px;padding:0 22px;border-radius:9px;background:#fff;color:#000;font:700 16px/1 var(--police-texte);letter-spacing:-.01em;white-space:nowrap;
   transform:translate(var(--x,0px),var(--y,0px)) translate(-50%,-50%) scale(var(--s,1));transition:transform .16s cubic-bezier(.2,.8,.2,1),opacity .25s,box-shadow .3s;
-  opacity:0;pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;cursor:none;box-shadow:0 10px 30px #0008}
+  opacity:0;pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;cursor:none;box-shadow:0 8px 24px #0006}
 .vote.visible{opacity:1;pointer-events:auto}
 .vote:focus-visible{opacity:1;pointer-events:auto}
 .vote.appui{--s:.96}
-.vote-remplissage{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--c1),var(--c2));transform:scaleX(0);transform-origin:left}
-.vote-texte{text-shadow:0 1px 8px #000b}
+.vote-remplissage{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,color-mix(in srgb,var(--c1) 62%,#fff),color-mix(in srgb,var(--c2) 62%,#fff));transform:scaleX(0);transform-origin:left}
+.vote-texte{position:relative}
 .vote.verrouille{cursor:pointer;transition:opacity .25s,box-shadow .3s;box-shadow:0 0 0 2px color-mix(in srgb,var(--c1) 70%,transparent),0 0 28px color-mix(in srgb,var(--c1) 55%,transparent)}
 .film.curseur-vote{cursor:none}
 .film.curseur-vote .film-boutons,.film.curseur-vote .film-boutons *{cursor:pointer}
